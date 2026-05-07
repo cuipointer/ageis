@@ -1,0 +1,64 @@
+case_id: CASE-2026-05-002
+summary: "O3 LTE B28 Normal 主分集 3~5 dB 同步偏低，无线充弹片下方电源平面泄露，并联低频滤波解决"
+related_issue: ""
+platform: O3
+tags: [LLB, B28, normal, 传导, PMIC, 无线充, 电源SSN]
+
+source:
+  type: historical_backfill
+  origin: vendor/echo/knowledge/cases/O3-LLB-charger-wireless.md
+  backfilled_at: 2026-05-07
+
+feature_pack:
+  issue_id: ""
+  victim:
+    band: LLB
+    scenario: normal
+    sensitivity_baseline_dbm: -98
+    degradation_db: 4.0
+  spectrum:
+    center_freq_mhz: 753   # B28 中心 703-803
+    bandwidth_type: broad
+    peak_offset_db: 0     # 主分集同步偏低
+    flatness_db: 0.5      # 宽带均匀偏低
+  platform:
+    model: O3
+    stage: P1
+  certification: 运营商
+
+diagnosis:
+  source: 无线充弹片下方次表层的大电源（电源平面纹波 / SSN）
+  path: 传导
+  victim: LLB
+  sop_refs: [LLB-04, LLB-07]
+  rationale: |
+    1. 主分集同步偏低 → 非单路问题，指向全机层级电源泄露
+    2. 宽带特征（flatness < 1 dB）→ 排除窄带谐波
+    3. 结构层面：无线充弹片下方次表层为大电源（设计约束）
+    4. 传导路径：电源平面 → PCB 层间耦合 → 射频前端低频滤波不足处
+
+rectification:
+  measures:
+    - layer: 硬件整改
+      description: "泄露噪声处电源并联低频滤波电容（第一处）"
+      estimated_db: 2
+      actual_db: 2
+    - layer: 硬件整改
+      description: "无线充弹片处并联低频滤波电容（第二处，阻断次表层大电源的噪声传导）"
+      estimated_db: 2
+      actual_db: 2
+  improvement_db: 4
+  description: |
+    双点并联低频滤波电容，总改善约 4 dB，B28 主分集恢复基线。
+    长期措施：
+    - 设计查阅扩充"无线充/大电源在 PCB 层叠中的位置"相对 LTE LB 天线 feed/低频滤波的物理距离分析
+    - SOP LLB-04 补充"无线充相关场景"专项检查段
+    - SOP LLB-07（Charger→LLB）虽然根因是无线充（非有线 Charger IC），但传导耦合机制相同，可作为参考
+
+closure:
+  closed_at: "2026-05-06T00:00:00+08:00"
+  verifier: ""
+  pass: true
+
+confidence: high
+version: "1.0"

@@ -1,0 +1,63 @@
+case_id: CASE-2026-05-003
+summary: "O11U GPS L1 DDR 场景 3 dB 恶化（严重），BOT 面 PMIC 屏蔽罩顶部开窗辐射泄露，取消开窗改版解决"
+related_issue: ""
+platform: O11U
+tags: [GL1, GPS, ddr, 辐射, 屏蔽罩, 设计级, PMIC, SHIELD_LEAK]
+
+source:
+  type: historical_backfill
+  origin: vendor/echo/knowledge/cases/O11U-GL1-shield-aperture.md
+  backfilled_at: 2026-05-07
+
+# 特别说明：GPS L1 敏感度 -140~-150 dBm 量级，3 dB 恶化属于严重等级。
+# 不能用"幅度小"作为优先级依据。
+
+feature_pack:
+  issue_id: ""
+  victim:
+    band: GL1
+    scenario: ddr
+    sensitivity_baseline_dbm: -145
+    degradation_db: 3.0
+  spectrum:
+    center_freq_mhz: 1575   # GPS L1
+    bandwidth_type: broad
+    peak_offset_db: 0       # 宽带底噪
+    flatness_db: 1.0
+  platform:
+    model: O11U
+    stage: "P0.1"
+  certification: 运营商
+
+diagnosis:
+  source: BOT 面 PMIC 屏蔽罩内 DDR 相关宽带底噪（经屏蔽罩顶部开窗泄露）
+  path: 辐射   # 虽经结构，但物理层面为辐射耦合
+  victim: GL1
+  sop_refs: [GL1-03, GL1-04, NORMAL-07]   # DDR→GL1 + PMIC→GL1 + SHIELD_LEAK
+  rationale: |
+    1. GPS L1 单频段 3 dB + DDR 场景激活 → 宽带平台泄露经结构路径
+    2. 决策树命中多重 SOP：DDR→GL1 + PMIC→GL1 + SHIELD_LEAK
+    3. 排查定位到 BOT 面 PMIC 屏蔽罩顶部开窗（设计级缺陷）
+    4. 耦合机制：开窗处辐射 → PCB 另一面 → GPS 天线
+
+rectification:
+  measures:
+    - layer: 设计级
+      description: "PMIC 屏蔽罩顶部开窗取消，切换为积水铜箔（完全封闭屏蔽）"
+      estimated_db: 3
+      actual_db: 3
+  improvement_db: 3
+  description: |
+    普通硬件修补无效（42 天验证），最终需设计级改版取消屏蔽罩顶部开窗。
+    长期措施：
+    - 设计查阅新增"所有屏蔽罩为工艺便利而开的设计级开窗"必须在 RF 协同 review 时标注
+    - 评估对 GNSS / 远信号场景 LTE LB 的影响
+
+closure:
+  closed_at: "2026-05-06T00:00:00+08:00"
+  verifier: ""
+  pass: true
+  duration_days: 42   # 设计级改版耗时
+
+confidence: high
+version: "1.0"

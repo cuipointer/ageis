@@ -4,22 +4,22 @@
 
 ## Stub 清单
 
-### Agent（均为 stub，Sprint 1-3 陆续实现）
+### Agent（按 Sprint 落地进度）
 
-- [ ] `issue-tracker`：问题单 CRUD，Sprint 1
+- [x] `issue-tracker`：问题单 CRUD（Sprint 1 完成，基础版）
 - [ ] `test-planner`：方案 + 报告，Sprint 3
 - [ ] `emission-analyzer`：频谱 + 基线，Sprint 2（依赖设备 API）
-- [ ] `diagnose-desense`：委派 Echo，Sprint 1
+- [x] `diagnose-desense`：委派 Echo（Sprint 1 完成，已指向 vendor/echo）
 - [ ] `rectify-advisor`：整改 + 验证，Sprint 3
-- [ ] `case-keeper`：入库 + 检索，Sprint 1（粗筛）/ Sprint 2（向量）
+- [x] `case-keeper`：入库 + 检索（Sprint 1 完成，粗筛可用）/ Sprint 2（向量）
 
 ### Skill
 
 - [ ] `emission-scan`：Sprint 2 接入真机
 - [ ] `env-fingerprint`：Sprint 2 接入真机
-- [ ] `harmonic-calc`：Sprint 0 可借道 Echo（`vendor/echo/tools/harmonic_calc.py`）
-- [ ] `sop-executor`：Sprint 1 接入 Echo SOP 库
-- [ ] `case-matcher`：Sprint 1 粗筛 / Sprint 2 向量
+- [x] `harmonic-calc`：委派 Echo（`tools/harmonic_calc.py` 适配壳）
+- [x] `sop-executor`：委派 Echo（路径映射已就绪）
+- [x] `case-matcher`：Sprint 1 粗筛可用（`tools/case_keeper.py search`）
 - [ ] `monte-carlo`：Sprint 4
 - [x] `engineering-logger`：Sprint 0 可用（纯文件操作）
 
@@ -32,12 +32,12 @@
 
 ### Command
 
-- [ ] `/diagnose`：Sprint 1
-- [ ] `/track`：Sprint 1
+- [x] `/diagnose`：Sprint 1 完成（委派 Echo + 问题单关联）
+- [x] `/track`：Sprint 1 完成（底层是 `tools/issue_tracker.py`）
 - [ ] `/report`：Sprint 3
 - [ ] `/schedule-today`：Sprint 2
-- [ ] `/issue-followup`：Sprint 1
-- [ ] `/ingest-today`：Sprint 1
+- [x] `/issue-followup`：Sprint 1 完成（`tools/issue_tracker.py overdue-check`）
+- [x] `/ingest-today`：Sprint 1 完成（`tools/case_keeper.py ingest`）
 
 ### 数据底座
 
@@ -51,9 +51,10 @@
 
 ### 工具脚本
 
-- [ ] `tools/harmonic_calc.py`：Sprint 1 本地适配壳（壳在，主体委派 Echo）
+- [x] `tools/harmonic_calc.py`：Sprint 0 适配壳就绪（委派 Echo）
+- [x] `tools/issue_tracker.py`：Sprint 1 完成（CRUD + 超期检查）
+- [x] `tools/case_keeper.py`：Sprint 1 完成（validate / ingest / search / list）
 - [ ] `tools/linter.py`：Sprint 2 独立实现或委派 Echo
-- [ ] `tools/case_ingest.py`：Sprint 1
 - [ ] `tools/monte_carlo_engine.py`：Sprint 4
 - [ ] `tools/device_adapter/spectrum_analyzer.py`：Sprint 2（外部依赖）
 - [ ] `tools/report_generator.py`：Sprint 3

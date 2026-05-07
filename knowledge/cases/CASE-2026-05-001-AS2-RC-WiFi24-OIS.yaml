@@ -1,0 +1,62 @@
+case_id: CASE-2026-05-001
+summary: "AS2 后摄 Wide 预览 WiFi 2.4G 全频段 Desense 4~7 dB，OIS Driver IC 宽带辐射，屏蔽解决"
+related_issue: ""  # 无原始问题单（历史案例回填）
+platform: AS2
+tags: [W24, rc, OIS, Camera, 辐射, 屏蔽, Driver_IC]
+
+source:
+  type: historical_backfill
+  origin: vendor/echo/knowledge/cases/AS2-RC-WiFi24-OIS.md
+  backfilled_at: 2026-05-07
+
+feature_pack:
+  issue_id: ""
+  victim:
+    band: W24
+    scenario: rc
+    sensitivity_baseline_dbm: -82
+    degradation_db: 6.0   # 取 4~7 中值
+  spectrum:
+    center_freq_mhz: 2442
+    bandwidth_type: broad
+    peak_offset_db: 6.0
+    flatness_db: 2.0   # 全频段相对平坦
+  platform:
+    model: AS2
+    stage: EVT
+  environment:
+    chamber: ""
+    noise_floor_delta_db: 0
+  certification: 运营商
+
+diagnosis:
+  source: 后摄 Wide 模组 OIS Driver IC（内部 PWM 驱动电路高频开关动作）
+  path: 辐射
+  victim: W24
+  sop_refs: [W24-02]   # Camera MIPI × W24 系列（Echo matrix）
+  rationale: |
+    排查路径：
+    1. Normal ≤ 1 dB 基线达标
+    2. 改分辨率 / 帧率 → Desense 不变 → 排除 MIPI Clock
+    3. 排除 MCLK / 电源 SSN
+    4. 关闭 OIS → 干扰改善（命中）
+    5. 屏蔽 Wide 模组 Driver IC → 干扰完全消失（锁定根因）
+
+    带宽特征：全频段相对平坦（flatness ~2 dB），典型宽带 EMI，排除窄带谐波。
+
+rectification:
+  measures:
+    - layer: 硬件整改
+      description: "OIS Driver IC 本体加屏蔽罩（金属屏蔽覆盖 Driver IC 区域）"
+      estimated_db: 6
+      actual_db: 6
+  improvement_db: 6
+  description: "屏蔽 Driver IC 后 W24 全频段恢复到基线"
+
+closure:
+  closed_at: "2026-04-24T00:00:00+08:00"
+  verifier: ""
+  pass: true
+
+confidence: high
+version: "1.0"

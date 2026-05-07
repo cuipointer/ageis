@@ -1,0 +1,96 @@
+# 问题单 schema v1.0
+# 飞书多维表 "EMC 问题单" 的字段定义（单一真相源）
+# 修改需走 PR，并同步更新飞书表结构
+
+version: 1.0
+last_updated: 2026-05-07
+
+fields:
+  - name: 问题单号
+    type: text
+    required: true
+    format: "EMC-YYYY-NNNNN"
+    auto_generate: true
+
+  - name: 项目
+    type: single_select
+    required: true
+    options: []  # 动态维护
+
+  - name: 产品形态
+    type: single_select
+    required: true
+    options: [手机, 平板, 其他]
+
+  - name: 认证体系
+    type: single_select
+    required: true
+    options: [CE, FCC, CCC, 运营商, 其他]
+
+  - name: 测试项
+    type: single_select
+    required: true
+    options: [RE, CE, RS, CS, RSE]
+
+  - name: 发现人
+    type: person
+    required: true
+
+  - name: 发现时间
+    type: datetime
+    required: true
+    auto_generate: true
+
+  - name: 问题频段
+    type: text
+    required: true
+    example: "2400-2500 MHz"
+
+  - name: 超标幅度
+    type: number
+    required: true
+    unit: dB
+
+  - name: 现象描述
+    type: multiline_text
+    required: true
+
+  - name: 频谱截图
+    type: attachment
+    required: false
+
+  - name: 测试条件
+    type: multiline_text
+    required: true
+
+  - name: 优先级
+    type: single_select
+    required: true
+    options: [P0, P1, P2, P3]
+
+  - name: 归属模块
+    type: single_select
+    required: false
+    options: [射频, 显示, 存储, 摄像, 振动, 音频, 充电, 电源, 外设, 共存, 结构, 其他]
+
+  - name: 责任人
+    type: person
+    required: true
+
+  - name: 状态
+    type: single_select
+    required: true
+    options: [待诊断, 诊断中, 整改中, 待复测, 已关单]
+    default: 待诊断
+
+  - name: 诊断结论
+    type: multiline_text
+    required: false
+
+  - name: 整改措施
+    type: multiline_text
+    required: false
+
+  - name: 闭环周期
+    type: formula
+    formula: "关单时间 - 创建时间"

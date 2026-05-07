@@ -1,0 +1,74 @@
+# Sprint 0 遗留与未实现能力清单
+
+> 本文件记录 Sprint 0 初始化时产生的 stub / 未实现能力。Sprint 1 开始每完成一项在此勾除。
+
+## Stub 清单
+
+### Agent（均为 stub，Sprint 1-3 陆续实现）
+
+- [ ] `issue-tracker`：问题单 CRUD，Sprint 1
+- [ ] `test-planner`：方案 + 报告，Sprint 3
+- [ ] `emission-analyzer`：频谱 + 基线，Sprint 2（依赖设备 API）
+- [ ] `diagnose-desense`：委派 Echo，Sprint 1
+- [ ] `rectify-advisor`：整改 + 验证，Sprint 3
+- [ ] `case-keeper`：入库 + 检索，Sprint 1（粗筛）/ Sprint 2（向量）
+
+### Skill
+
+- [ ] `emission-scan`：Sprint 2 接入真机
+- [ ] `env-fingerprint`：Sprint 2 接入真机
+- [ ] `harmonic-calc`：Sprint 0 可借道 Echo（`vendor/echo/tools/harmonic_calc.py`）
+- [ ] `sop-executor`：Sprint 1 接入 Echo SOP 库
+- [ ] `case-matcher`：Sprint 1 粗筛 / Sprint 2 向量
+- [ ] `monte-carlo`：Sprint 4
+- [x] `engineering-logger`：Sprint 0 可用（纯文件操作）
+
+### Hook
+
+- [x] `on-knowledge-change.sh`：Sprint 0 stub，仅记日志
+- [x] `on-issue-closed.sh`：Sprint 0 检测事件仅打印
+- [x] `on-anomaly.sh`：Sprint 0 stub
+- [ ] Sprint 2 起接入 `tools/linter.py` 做 schema 校验
+
+### Command
+
+- [ ] `/diagnose`：Sprint 1
+- [ ] `/track`：Sprint 1
+- [ ] `/report`：Sprint 3
+- [ ] `/schedule-today`：Sprint 2
+- [ ] `/issue-followup`：Sprint 1
+- [ ] `/ingest-today`：Sprint 1
+
+### 数据底座
+
+- [ ] 飞书多维表 "EMC 问题单"：待 Owner 确认后创建
+- [ ] 飞书多维表 "异常事件登记"：同上
+- [ ] 飞书多维表 "测试计划表"：同上
+- [ ] `data/feishu-tables.yaml` 中 APP_TOKEN / TABLE_ID 回填
+
+### 工具脚本
+
+- [ ] `tools/harmonic_calc.py`：Sprint 1 本地适配壳（壳在，主体委派 Echo）
+- [ ] `tools/linter.py`：Sprint 2 独立实现或委派 Echo
+- [ ] `tools/case_ingest.py`：Sprint 1
+- [ ] `tools/monte_carlo_engine.py`：Sprint 4
+- [ ] `tools/device_adapter/spectrum_analyzer.py`：Sprint 2（外部依赖）
+- [ ] `tools/report_generator.py`：Sprint 3
+
+### Loop 注册（需审核通过后执行）
+
+- [ ] CronCreate 每日 08:57 `/schedule-today`（Sprint 2 起）
+- [ ] CronCreate 每日 09:27 `/issue-followup`（Sprint 1 起）
+- [ ] CronCreate 每日 18:03 `/ingest-today`（Sprint 1 起）
+- [ ] schedule routine 周五 17:00 周度复盘（Sprint 1 末）
+- [ ] schedule routine 周一 09:00 周计划沙盘（Sprint 4）
+- [ ] schedule routine 月初 09:00 设备校准预警（Sprint 2）
+- [ ] schedule routine 季度初 09:00 标准差异同步（Sprint 3）
+
+## 需决策的条目
+
+1. **飞书多维表的创建位置**：个人知识库还是团队空间？审核通过后确认
+2. **向量索引选型**：sqlite-vec vs chroma（Sprint 2 决策）
+3. **专家先验分布打分**：谁来打？打几分？Sprint 1 末专题会议确定
+4. **认证报告模板**：CE / FCC 各自模板源头？是否有现成 docx？Sprint 3 前确定
+5. **设备 API 对接接口**：频谱仪品牌 / 型号 / SDK 语言？Sprint 2 前确定

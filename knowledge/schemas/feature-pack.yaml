@@ -1,0 +1,66 @@
+# 特征包 schema v1.0
+# diagnose-desense agent 处理的结构化输入
+
+version: 1.0
+last_updated: 2026-05-07
+
+type: object
+required: [issue_id, victim, spectrum, platform, certification]
+
+properties:
+  issue_id:
+    type: string
+    format: "EMC-YYYY-NNNNN"
+
+  victim:
+    type: object
+    required: [band, scenario, degradation_db]
+    properties:
+      band:
+        type: string
+        enum: [W24, W5, LLB, LMB, LHB, GL1, GL5, NORMAL]
+      scenario:
+        type: string
+        enum: [normal, lcd, ddr, video, vib, fc, rc, charger, usb]
+      sensitivity_baseline_dbm:
+        type: number
+      degradation_db:
+        type: number
+        description: 相对基线的灵敏度恶化量
+
+  spectrum:
+    type: object
+    properties:
+      center_freq_mhz:
+        type: number
+      bandwidth_type:
+        type: string
+        enum: [narrow, broad, mixed]
+      peak_offset_db:
+        type: number
+      flatness_db:
+        type: number
+
+  platform:
+    type: object
+    required: [model]
+    properties:
+      model:
+        type: string
+      sw_version:
+        type: string
+      stage:
+        type: string
+        enum: [EVT, DVT, PVT, MP]
+
+  environment:
+    type: object
+    properties:
+      chamber:
+        type: string
+      noise_floor_delta_db:
+        type: number
+
+  certification:
+    type: string
+    enum: [CE, FCC, CCC, 运营商, 其他]

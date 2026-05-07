@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(tree:*)",
+      "Bash(cat:*)",
+      "Bash(python3:*)",
+      "Bash(pytest:*)",
+      "Bash(feishu *)",
+      "Read(*)",
+      "Write(knowledge/**)",
+      "Write(data/**)",
+      "Write(docs/**)",
+      "Write(logs/**)",
+      "Edit(knowledge/**)",
+      "Edit(data/**)",
+      "Edit(docs/**)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(rm:*)",
+      "Edit(CLAUDE.md)",
+      "Edit(.claude/settings.json)",
+      "Edit(vendor/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/on-knowledge-change.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/on-issue-closed.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "EMC_AGENT_STAGE": "sprint0",
+    "EMC_AGENT_ROOT": "$CLAUDE_PROJECT_DIR"
+  }
+}

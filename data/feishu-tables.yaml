@@ -1,0 +1,32 @@
+# 飞书多维表 APP_TOKEN 与 TABLE_ID 映射
+# 创建后填入；提交前不能含真实 token（.gitignore 已排除）
+#
+# 用法：其他 agent / skill / 脚本读取本文件拿到 token
+
+version: 1.0
+last_updated: 2026-05-07
+
+# ⚠️ Sprint 0 待填充。审核通过后由 case-keeper 或手动调用 feishu CLI 创建三张表并回填。
+app_token: ""  # 一个共用 APP 或多个单独 APP；初期用一个
+
+tables:
+  issue:
+    name: "EMC 问题单"
+    table_id: ""
+    schema: knowledge/schemas/issue.yaml
+
+  anomaly:
+    name: "异常事件登记"
+    table_id: ""
+    # schema: knowledge/schemas/anomaly.yaml  # 待定义
+
+  plan:
+    name: "测试计划表"
+    table_id: ""
+    # schema: knowledge/schemas/plan.yaml    # 待定义
+
+# 字段 ID 对应（首次 fields 调用后回填，加速后续操作）
+field_ids:
+  issue: {}
+  anomaly: {}
+  plan: {}

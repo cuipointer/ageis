@@ -1,0 +1,49 @@
+# 专家先验分布 v0.1
+# 冷启动期（无历史数据时）供虚拟孪生层 L2 行为孪生使用
+# 所有数值 ±50% 不确定度，3 个月实测数据到位后由 monte-carlo 自动替换
+
+version: 0.1
+last_updated: 2026-05-07
+confidence:
+  source: expert_scoring
+  sample_size: 0
+  note: 待实测数据积累 ≥90 天后替换
+
+# ── 设备故障概率（周）────────────────────
+equipment_failure:
+  power_amplifier_full_power: 0.05
+  instrument_crash: 0.02
+  cable_drift: 0.01
+  antenna_degradation: 0.008
+
+# ── 样机问题率（按平台阶段）────────────────
+sample_issue_rate:
+  first_rom: 0.15         # 首版软件
+  stable_rom: 0.03        # 成熟版
+  EVT_sample: 0.20
+  DVT_sample: 0.10
+  PVT_sample: 0.04
+  MP_sample: 0.01
+
+# ── 环境异常（按频段）──────────────────────
+environment_anomaly:
+  GNSS_band: 0.015        # GPS 频段对环境最敏感
+  LTE_band: 0.010
+  WiFi_band: 0.008
+
+# ── 复测率（按测试项）─────────────────────
+retest_rate:
+  RE: 0.18
+  CE: 0.10
+  RS: 0.06
+  CS: 0.05
+  RSE: 0.12
+
+# ── 人员参数 ──────────────────────────
+personnel:
+  tester_efficiency_coefficient: 1.0  # 人均时长系数（1.0 = 基准）
+  absence_probability: 0.05           # 日缺勤概率
+  rd_response_delay_hours:
+    p50: 4
+    p90: 24
+    p99: 72

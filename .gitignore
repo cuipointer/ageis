@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 运行时数据
+data/twins/runtime/
+data/baselines/*.raw
+logs/daily/*.log
+logs/runtime/
+
+# 知识库向量索引（本地生成）
+knowledge/.index/*.db
+knowledge/.index/*.sqlite*
+
+# 临时
+/tmp-*
+*.tmp
+*.bak
+
+# 凭据
+.env
+.env.local
+secrets/
+
+# Playground（参考 Echo 的约定）
+playground/
+
+# 测试产物
+coverage/
+.pytest_cache/

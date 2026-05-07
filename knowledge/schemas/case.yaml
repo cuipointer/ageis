@@ -1,0 +1,94 @@
+# 案例 schema v1.0
+# knowledge/cases/*.yaml 的结构定义
+
+version: 1.0
+last_updated: 2026-05-07
+
+type: object
+required: [case_id, summary, feature_pack, diagnosis, rectification, closure]
+
+properties:
+  case_id:
+    type: string
+    format: "CASE-YYYY-MM-NNN"
+
+  summary:
+    type: string
+    maxLength: 120
+    description: 一句话总结问题与解法
+
+  related_issue:
+    type: string
+    description: 原始问题单号（EMC-YYYY-NNNNN）
+
+  platform:
+    type: string
+    description: 平台代号
+
+  tags:
+    type: array
+    items:
+      type: string
+    description: 用于检索的关键词（频段/场景/干扰源等）
+
+  feature_pack:
+    description: 参考 feature-pack.yaml
+    $ref: feature-pack.yaml
+
+  diagnosis:
+    type: object
+    required: [source, path, victim, rationale]
+    properties:
+      source:
+        type: string
+        description: 干扰源（如 "OSC 19.2 MHz"）
+      path:
+        type: string
+        enum: [传导, 辐射, 串扰, 地弹, 结构性]
+      victim:
+        type: string
+      sop_refs:
+        type: array
+        items: {type: string}
+        description: 引用的 SOP 编号（如 W24-01）
+      rationale:
+        type: string
+        description: 推理过程与证据
+
+  rectification:
+    type: object
+    required: [measures, improvement_db]
+    properties:
+      measures:
+        type: array
+        items:
+          type: object
+          required: [layer, description]
+          properties:
+            layer:
+              type: string
+              enum: [软件, 硬件整改, 设计级]
+            description: {type: string}
+            estimated_db: {type: number}
+            actual_db: {type: number}
+      improvement_db:
+        type: number
+        description: 总改善幅度
+
+  closure:
+    type: object
+    required: [closed_at, verifier]
+    properties:
+      closed_at:
+        type: string
+        format: date-time
+      verifier:
+        type: string
+      pass: {type: boolean}
+
+  confidence:
+    type: string
+    enum: [high, medium, low]
+    default: medium
+
+  version: {type: string, default: "1.0"}

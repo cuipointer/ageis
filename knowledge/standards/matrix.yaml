@@ -1,0 +1,177 @@
+# 认证 × 测试项 → 适用标准 交叉矩阵
+# 数据源：docx (DrLedxhd2oUdTexqnpkcpIo4nVd) + sheet (TzRlsqLL8hG4I2t7DDFc968QnPg)
+#
+# 用途:
+#   快速回答 Q1: "XX 认证下 XX 测试用哪些标准？"
+#
+# 维护规范:
+#   每条 standard_id 必须存在于 index.yaml
+#   standards-advisor 会做一致性校验（发现缺失会报错）
+
+version: "1.0"
+last_updated: "2026-05-07"
+
+# ────────────── RE ──────────────
+RE:
+  description: 辐射发射（Radiated Emission）
+  freq_range_mhz: [30, 6000]
+  unit: "dB(µV/m)"
+  detection: [QP, PK, AV]
+  environment: [SAC, FAR, FSOATS]
+  measurement_distance_m: [3, 10]
+
+  CE:
+    limit: [EN301489-1, CISPR 32(EN55032)]
+    method: [CISPR 16-2-3, CISPR 16-1-4]
+  FCC:
+    limit: [FCC Part 15.109(15B)/2]
+    method: [ANSI C63.4, ANSI C63.10]
+  CCC:
+    limit: [GB/T 9254.1]
+    method: [GB/T 6113.203, GB/T 6113.104]
+
+# ────────────── RSE ──────────────
+RSE:
+  description: 辐射杂散发射（Radiated Spurious Emission）
+  freq_range_mhz: [30, 26000]
+  unit: dBm
+  detection: [PK, RMS]
+  environment: [FAR]
+  measurement_distance_m: [3]
+
+  CE:
+    limit:
+      - standard: EN301908-1
+        applies_to: [WCDMA, LTE]
+      - standard: EN301908-25
+        applies_to: [NR]
+      - standard: EN301893
+        applies_to: [WiFi_5G]
+      - standard: EN300328
+        applies_to: [WiFi_2_4G, BT]
+      - standard: EN300440
+        applies_to: [WiFi_6E, 5.8G]
+      - standard: EN30511
+        applies_to: [GSM]
+    method: [ITU-R SM.329, CISPR 16-2-3]
+  CCC:
+    limit:
+      - standard: GB/T 22450.1
+        applies_to: [GSM]
+      - standard: YD/T 1595.1
+        applies_to: [WCDMA]
+        note: "sheet 标'废止'但 docx 仍在用，待核实"
+      - standard: YD/T 2583.14
+        applies_to: [LTE]
+        note: "sheet 标'废止'但 docx 仍在用，待核实"
+      - standard: YD/T 2583.18
+        applies_to: [NR]
+    method: [YD/T 1483, ITU-R SM.329]
+
+# ────────────── CE (Conducted Emission) ──────────────
+CE:
+  description: 传导发射（Conducted Emission）
+  freq_range_mhz: [0.15, 30]
+  unit: "dBµV"
+  detection: [QP, AV]
+  environment: [屏蔽室]
+  coupling: [AMN, AAN]
+
+  CE_cert:  # 欧洲 CE 认证下的 CE 测试（标签歧义，用 _cert 后缀区分）
+    limit: [EN301489-1, CISPR 32(EN55032)]
+    method: [CISPR 16-2-1, CISPR 16-1-2]
+  FCC:
+    limit: [FCC Part 15.107(15B)]
+    method: [ANSI C63.4]
+  CCC:
+    limit: [GB/T 9254.1]
+    method: [GB/T 6113.201, GB/T 6113.102]
+
+# ────────────── RS ──────────────
+RS:
+  description: 辐射抗扰度（Radiated Susceptibility）
+  freq_range_mhz: [80, 6000]
+  unit: V/m
+  interference_signal: "1kHz 80%调幅正弦"
+  field_strength: 3
+  environment: [FAR]
+
+  CE:
+    limit_performance: [EN301489-1, EN301489-52, EN301489-17, EN301489-19]
+    method: [IEC 61000-4-3, CISPR 35(EN55035), CISPR 16-2-4]
+  CCC:
+    limit_performance: [GB/T 22450.1, YD/T 1595.1, YD/T 2583.14, YD/T 2583.18]
+    method: [GB/T 17626.3, GB/T 9254.2, GB/T 6113.204]
+
+# ────────────── CS ──────────────
+CS:
+  description: 传导抗扰度（Conducted Susceptibility）
+  freq_range_mhz: [0.15, 80]
+  unit: V
+  interference_signal: "1kHz 80%调幅正弦"
+  field_strength: 3
+  coupling: [CDN]
+
+  CE:
+    limit_performance: [EN301489-1, EN301489-52, EN301489-17]
+    method: [IEC 61000-4-6]
+  CCC:
+    limit_performance: [GB/T 22450.1, YD/T 1595.1, YD/T 2583.14, YD/T 2583.18]
+    method: [GB/T 17626.6]
+
+# ────────────── 设备级 EMS（非核心五项但归属） ──────────────
+ESD:
+  description: 静电放电抗扰度
+  CE:
+    method: [IEC 61000-4-2]
+  CCC:
+    method: [GB/T 17626.2]
+
+EFT:
+  description: 电快速瞬变脉冲群
+  CE:
+    method: [IEC 61000-4-4]
+  CCC:
+    method: [GB/T 17626.4]
+
+Dips:
+  description: 电压暂降
+  CE:
+    method: [IEC 61000-4-11]
+  CCC:
+    method: [GB/T 17626.11]
+
+Surges:
+  description: 浪涌（电源）
+  CE:
+    method: [IEC 61000-4-5]
+  CCC:
+    method: [GB/T 17626.5]
+
+Vehicle_Surge:
+  description: 车载浪涌
+  CE:
+    method: [ISO 7637-2]
+  CCC:
+    method: [GB/T 21437-2]
+
+# ────────────── 产品形态限值等级 ──────────────
+product_classes:
+  A_class:
+    description: 非居住环境设备
+    example: [工业设备, 专业设备]
+  B_class:
+    description: 主要在居住环境中使用的设备
+    example: [手机, 平板, 家用电子]
+    applicable: true   # 手机/平板适用
+
+# ────────────── 认证强制性 ──────────────
+mandatory_matrix:
+  手机:
+    目标_中国市场: [CCC_EMC, CCC_RSE]
+    目标_欧盟市场: [CE_EMC, CE_RSE]
+    目标_美国市场: [FCC_EMC, FCC_RSE]
+  平板:
+    目标_中国市场: [CCC_EMC, CCC_RSE]
+    目标_欧盟市场: [CE_EMC, CE_RSE]
+    目标_美国市场: [FCC_EMC, FCC_RSE]

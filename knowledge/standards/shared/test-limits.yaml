@@ -1,0 +1,106 @@
+# 结构化限值表
+# 数据源：docx §2.1-§2.5 限值章节
+# 用途：供 standards-advisor 直接回答"XXX 频段限值是多少"
+
+version: "1.0"
+last_updated: "2026-05-07"
+
+# ─── RE 限值（B 级设备，手机/平板适用） ───
+RE:
+  class: B
+  source: "GB/T 9254.1 / CISPR 32(EN55032)"
+  limits:
+    - freq_range_mhz: [30, 230]
+      limit: "30 dB(µV/m) @ 10m（折算 3m 约 40.45 dB(µV/m)）"
+      detection: QP
+    - freq_range_mhz: [230, 1000]
+      limit: "37 dB(µV/m) @ 10m"
+      detection: QP
+    - freq_range_mhz: [1000, 3000]
+      limit: "peak 76 dB(µV/m) @ 3m; avg 56 dB(µV/m) @ 3m"
+      detection: [PK, AV]
+    - freq_range_mhz: [3000, 6000]
+      limit: "peak 80 dB(µV/m) @ 3m; avg 60 dB(µV/m) @ 3m"
+      detection: [PK, AV]
+  distance_correction_formula: "L2 = L1 + 20*log(d1/d2)"
+  note: "3m 法限值比 10m 法高 10.45 dB"
+
+# ─── CE 限值（B 级设备） ───
+CE:
+  class: B
+  source: "GB/T 9254.1 / CISPR 32(EN55032)"
+  limits:
+    - freq_range_mhz: [0.15, 0.50]
+      limit: "QP 66→56 dBµV (随频率下降); AV 56→46 dBµV"
+      detection: [QP, AV]
+    - freq_range_mhz: [0.50, 5]
+      limit: "QP 56 dBµV; AV 46 dBµV"
+      detection: [QP, AV]
+    - freq_range_mhz: [5, 30]
+      limit: "QP 60 dBµV; AV 50 dBµV"
+      detection: [QP, AV]
+
+# ─── RSE 限值（2/3/4/5G） ───
+RSE:
+  source_cn: [GB/T 22450.1, YD/T 1595.1, YD/T 2583.14, YD/T 2583.18]
+  source_eu: [EN30511, EN301908-1, EN301908-25]
+  limits_by_modulation:
+    GSM:
+      idle:
+        freq_range_mhz: [9e-3, 1000]
+        limit: "-57 dBm"
+      traffic:
+        - freq_range_mhz: [30, 1000]
+          limit: "-36 dBm"
+        - freq_range_mhz: [1000, 12750]
+          limit: "-30 dBm"
+    WCDMA:
+      idle:
+        freq_range_mhz: [30, 1000]
+        limit: "-57 dBm"
+      traffic:
+        - freq_range_mhz: [30, 1000]
+          limit: "-36 dBm"
+        - freq_range_mhz: [1000, 12750]
+          limit: "-30 dBm"
+      blanking_window: "|f - fc| < 12.5 MHz 内限值无要求（中国 WCDMA）"
+    LTE:
+      traffic:
+        blanking_window: "|f - fc| < 2.5 * BWChannel MHz 内限值无要求"
+    NR:
+      FR1:
+        blanking_window: "F_UL_low - F_OOB < f < F_UL_high + F_OOB 内限值无要求，F_OOB = BWChannel + 5 MHz"
+
+  limits_by_modulation_wifi_bt:
+    BT:
+      note: "参考 EN300328 2.4G 杂散限值"
+    WiFi_2_4G:
+      source: EN300328
+    WiFi_5G:
+      source: EN301893
+    WiFi_5_8G_6E:
+      source: EN300440
+
+# ─── RS 干扰信号参数 ───
+RS:
+  freq_range_mhz: [80, 6000]
+  interference: "1 kHz 80% AM 正弦"
+  field_strength_vm: 3
+  uniform_field_area:
+    size_m: [1.5, 1.5]
+    grid_spacing_m: 0.5
+    pass_criterion: "16 点中 ≥12 点落在 0~+6 dB 容差"
+  note: "NR 1-2.7GHz 扫描步长 ≤ 1% 前一频率；80M-1G 步长 ≤ 1%"
+
+# ─── CS 干扰信号参数 ───
+CS:
+  freq_range_mhz: [0.15, 80]
+  interference: "1 kHz 80% AM 正弦"
+  field_strength_v: 3
+  coupling: "CDN 耦合去耦网络"
+
+# ─── 限值换算常数 ───
+constants:
+  distance_correction_3m_vs_10m_db: 10.45
+  eirp_to_erp_offset_db: 2.15
+  free_space_path_loss_constant: 27.6

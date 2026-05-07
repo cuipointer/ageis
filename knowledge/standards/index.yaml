@@ -1,0 +1,696 @@
+version: '1.0'
+last_updated: '2026-05-07'
+source_sheet: TzRlsqLL8hG4I2t7DDFc968QnPg
+source_doc: DrLedxhd2oUdTexqnpkcpIo4nVd
+certifications:
+  CE:
+    region: 欧洲
+    mandatory_for:
+    - 欧盟市场
+  FCC:
+    region: 美国
+    mandatory_for:
+    - 美国市场
+  CCC:
+    region: 中国
+    mandatory_for:
+    - 中国市场
+stats:
+  total: 64
+  current: 26
+  superseded: 23
+  unknown: 15
+standards:
+  EN301489-1:
+    cert: CE
+    area:
+    - EMC
+    category: Limit_Performance
+    version: v2.2.0
+    status: current
+    applies_to:
+    - Common
+    url: https://www.etsi.org/deliver/etsi_en/301400_301499/30148901/02.02.03_60/en_30148901v020203p.pdf
+  EN301489-52:
+    cert: CE
+    area:
+    - EMC
+    category: Limit_Performance
+    version: v1.1.0
+    status: current
+    applies_to:
+    - GSM
+    - LTE
+    - UMTS
+    url: https://www.etsi.org/deliver/etsi_en/301400_301499/30148952/01.03.01_60/en_30148952v010301p.pdf
+  EN301489-17:
+    cert: CE
+    area:
+    - EMC
+    category: Limit_Performance
+    version: v3.2.0
+    status: current
+    applies_to:
+    - BT
+    - WLAN
+    url: https://www.etsi.org/deliver/etsi_en/301400_301499/30148917/03.03.01_60/en_30148917v030301p.pdf
+  EN301489-19:
+    cert: CE
+    area:
+    - EMC
+    category: Limit_Performance
+    version: v2.1.0
+    status: current
+    applies_to:
+    - GPS
+    url: https://www.etsi.org/deliver/etsi_en/301400_301499/30148919/02.02.01_60/en_30148919v020201p.pdf
+  CISPR 16-1-1:
+    cert: CE
+    area:
+    - EMC
+    category: Measuring_Apparatus
+    version: Edition 4.0
+    status: current
+    applies_to:
+    - Receiver
+    url: https://www.doc88.com/p-67680490815246.html
+  CISPR 16-1-2:
+    cert: CE
+    area:
+    - EMC
+    category: Measuring_Apparatus
+    version: Edition 2.1
+    status: current
+    applies_to:
+    - AMN
+    - LISN
+    url: https://www.doc88.com/p-31871847193679.html
+  CISPR 16-1-4:
+    cert: CE
+    area:
+    - EMC
+    category: Measuring_Apparatus
+    version: Edition 4.0
+    status: current
+    applies_to:
+    - RE
+    - Site
+    - Validation
+    url: https://www.doc88.com/p-36819756835167.html
+  CISPR 16-2-1:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 4.1
+    status: current
+    applies_to:
+    - 4_CE
+    - '8.3'
+    url: https://www.doc88.com/p-70480462087927.html
+  CISPR 16-2-3:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 4.0
+    status: current
+    applies_to:
+    - 8.2_RE
+    url: https://www.doc88.com/p-77580464680167.html
+  CISPR 32(EN55032):
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 2.0
+    status: current
+    applies_to:
+    - ITE_CE
+    - RE
+    url: https://www.doc88.com/p-31871847193676.html
+  CISPR 16-2-4:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 2.0
+    status: current
+    applies_to:
+    - EMS
+    url: https://www.doc88.com/p-33771843318274.html
+  CISPR 35(EN55035):
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 1.0
+    status: current
+    applies_to:
+    - ITE_EMS
+    url: https://www.doc88.com/p-01671898650117.html
+  IEC61000-4-3:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.2
+    status: current
+    applies_to:
+    - 9.2_RS
+    url: https://www.doc88.com/p-28743805151334.html
+  IEC61000-4-6:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.2
+    status: current
+    applies_to:
+    - 9.5_CS
+    url: https://www.doc88.com/p-9085987079908.html
+  IEC61000-4-2:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.2
+    status: current
+    applies_to:
+    - 9.3_ESD
+    url: https://www.doc88.com/p-95420538745999.html
+  IEC61000-4-4:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 4.0
+    status: current
+    applies_to:
+    - 9.4_EFT
+    url: https://www.doc88.com/p-9049138778759.html
+  IEC61000-4-11:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 2.1
+    status: current
+    applies_to:
+    - 9.7_Dips
+    url: https://www.doc88.com/p-50359229435092.html
+  IEC61000-4-5:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - 9.8_Surges
+    url: https://www.doc88.com/p-99837859320130.html
+  ISO 7637-2:
+    cert: CE
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - 9.6_Vehicle
+    - Surge
+    url: https://www.doc88.com/p-4804779864132.html
+  FCC Part 15.107(15B) /207(15C):
+    cert: FCC
+    area:
+    - EMC
+    category: Limit
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - CE
+    url: https://www.doc88.com/p-207835381949.html
+  FCC Part 15.109(15B)/209(15C):
+    cert: FCC
+    area:
+    - EMC
+    category: Limit
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - RE
+    url: https://www.doc88.com/p-207835381949.html
+  ANSI C63.4:
+    cert: FCC
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - Common
+    url: https://www.doc88.com/p-70799587715646.html
+  ANSI C63.10:
+    cert: FCC
+    area:
+    - EMC
+    category: Method
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - Unlicensed
+    url: https://www.doc88.com/p-37468495987657.html
+  GB/T 22450.1:
+    cert: CCC
+    area:
+    - EMC
+    - RSE
+    category: Limit
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - GSM
+    url: https://www.doc88.com/p-17480415450771.html
+  YD/T 2583.6:
+    cert: CCC
+    area:
+    - EMC
+    category: Limit_Performance
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - GSM
+    url: https://www.doc88.com/p-19629069485490.html
+  YD/T 1592.1:
+    cert: CCC
+    area:
+    - EMC
+    - RSE
+    category: Limit
+    version: Edition 3.1
+    status: current
+    applies_to:
+    - TD-SCDMA
+    url: https://www.doc88.com/p-60820562873475.html
+  YD/T 2583.8:
+    cert: CCC
+    area:
+    - EMC
+    category: Limit_Performance
+    version: ''
+    status: superseded
+    applies_to:
+    - TD-SCDMA
+    url: null
+  YD/T 1595.1:
+    cert: CCC
+    area:
+    - EMC
+    - RSE
+    category: Limit
+    version: ''
+    status: superseded
+    applies_to:
+    - WCDMA
+    url: https://www.doc88.com/p-07539684123053.html
+  YD/T 2583.10:
+    cert: CCC
+    area:
+    - EMC
+    category: Limit_Performance
+    version: ''
+    status: superseded
+    applies_to:
+    - WCDMA
+    url: null
+  YD/T 1597.1:
+    cert: CCC
+    area:
+    - EMC
+    - RSE
+    category: Limit
+    version: ''
+    status: superseded
+    applies_to:
+    - CDMA2000
+    url: https://www.doc88.com/p-6708997688105.html
+  GB/T 19484.1:
+    cert: CCC
+    area:
+    - EMC
+    category: Limit_Performance
+    version: ''
+    status: superseded
+    applies_to:
+    - CDMA2000
+    url: https://www.doc88.com/p-1116369801264.html
+  YD/T 2583.12:
+    cert: CCC
+    area:
+    - EMC
+    category: Limit_Performance
+    version: ''
+    status: superseded
+    applies_to:
+    - CDMA2000
+    url: null
+  YD/T 2583.14:
+    cert: CCC
+    area:
+    - EMC
+    - RSE
+    category: Limit
+    version: ''
+    status: superseded
+    applies_to:
+    - LTE
+    url: https://www.doc88.com/p-99837859326930.html
+  GB 6113.101:
+    cert: CCC
+    area:
+    - EMC
+    category: Measuring_Apparatus
+    version: ''
+    status: superseded
+    applies_to:
+    - Receiver
+    url: https://www.doc88.com/p-57119729932993.html
+  GB 6113.102:
+    cert: CCC
+    area:
+    - EMC
+    category: Measuring_Apparatus
+    version: ''
+    status: superseded
+    applies_to:
+    - AMN
+    - LISN
+    url: https://www.doc88.com/p-70987675332360.html
+  GB 6113.104:
+    cert: CCC
+    area:
+    - EMC
+    category: Measuring_Apparatus
+    version: ''
+    status: superseded
+    applies_to:
+    - RE
+    - Site
+    - Validation
+    url: https://www.doc88.com/p-35020519804511.html
+  GB 6113.201:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 4_CE
+    - '8.3'
+    url: https://www.doc88.com/p-97139592334240.html
+  GB 6113.203:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 8.2_RE
+    url: https://www.doc88.com/p-56519728873400.html
+  GB9254.1  (CISPR22):
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - ITE_CE
+    - RE
+    url: https://www.doc88.com/p-09937802772259.html
+  GB 6113.204:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - EMS测量方法
+    url: https://www.doc88.com/p-9953518215049.html
+  GB9254.2:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 抗扰度要求
+    url: https://www.doc88.com/p-57919726398584.html
+  GB/T 9254.2 (CISPR24):
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - ITE_EMS
+    url: https://www.doc88.com/p-57919726398584.html
+  GB/T 17626.3:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.2_RS
+    url: https://www.doc88.com/p-30454081576322.html
+  GB/T 17626.6:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.5_CS
+    url: https://www.doc88.com/p-97837852069057.html
+  GB/T 17626.2:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.3_ESD
+    url: https://www.doc88.com/p-64368426133889.html
+  GB/T 17626.4:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.4_EFT
+    url: https://www.doc88.com/p-77780467208535.html
+  GB/T 17626.11:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.7_Dips
+    url: https://www.doc88.com/p-96219707522543.html
+  GB/T 17626.5:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.8_Surges
+    url: https://www.doc88.com/p-96219707522543.html
+  GB/T 21437-2:
+    cert: CCC
+    area:
+    - EMC
+    category: Method
+    version: ''
+    status: superseded
+    applies_to:
+    - 9.6_Vehicle
+    - Surge
+    url: https://www.doc88.com/p-58343847936889.html
+  EN301511:
+    cert: CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - GSM
+    url: https://www.etsi.org/deliver/etsi_en/301500_301599/301511/12.05.01_60/en_301511v120501p.pdf
+  EN301908-1:
+    cert: CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - LTE
+    - UMTS
+    url: https://www.etsi.org/deliver/etsi_en/301900_301999/30190801/15.02.01_60/en_30190801v150201p.pdf
+  EN300328:
+    cert: CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - 2.4GHz
+    - WIFI(BT)
+    url: https://www.etsi.org/deliver/etsi_en/300300_300399/300328/02.02.02_60/en_300328v020202p.pdf
+  EN301893:
+    cert: CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - 5GHz
+    url: https://www.etsi.org/deliver/etsi_en/301800_301899/301893/02.02.01_60/en_301893v020201p.pdf
+  EN300440:
+    cert: CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - '5725'
+    - 5GHz
+    - wlan
+    url: https://www.etsi.org/deliver/etsi_en/300400_300499/300440/02.02.01_60/en_300440v020201p.pdf
+  EN302502:
+    cert: CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - 5.8GHz
+    url: https://www.etsi.org/deliver/etsi_en/302500_302599/302502/02.01.01_60/en_302502v020101p.pdf
+  ITU-R SM329:
+    cert:
+    - ''
+    - CCC
+    - CE
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - Common
+    - Common杂散域无用发射-中文
+    - Common杂散域无用发射-英文
+    - 杂散域无用发射-中文
+    - 杂散域无用发射-英文
+    url: https://www.itu.int/dms_pubrec/itu-r/rec/sm/R-REC-SM.329-13-202409-I!!PDF-E.pdf
+  3GPP TS 51.010:
+    cert: ''
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - GSM
+    url: null
+  3GPP TS 34.124:
+    cert: ''
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - UMTS
+    url: null
+  3GPP TS 36.521:
+    cert: ''
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - LTE
+    url: null
+  Part22.917:
+    cert: FCC
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - 850MHz
+    url: https://ecfr.io/Title-47/Section-22.917
+  Part24.238:
+    cert: FCC
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - 1900MHz
+    url: https://ecfr.io/Title-47/Section-24.238
+  Part 27.53:
+    cert: FCC
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - LTE
+    - UMTS
+    url: https://ecfr.io/Title-47/Section-27.53#google_vignette
+  ANSI/TIA-603-C:
+    cert: FCC
+    area:
+    - RSE
+    category: Method
+    version: ''
+    status: unknown
+    applies_to:
+    - Common
+    url: null
+  Y D/T 2583.18:
+    cert: CCC
+    area:
+    - RSE
+    category: Limit
+    version: ''
+    status: unknown
+    applies_to:
+    - N
+    - R
+    url: https://www.doc88.com/p-90020586641850.html

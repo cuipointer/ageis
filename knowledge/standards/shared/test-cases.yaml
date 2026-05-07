@@ -1,0 +1,115 @@
+# 结构化测试用例索引
+# 数据源：docx §2.1 / §2.3 / §2.4 / §2.5 的测试用例表
+# 用途：test-planner 生成方案时按 (测试项, 制式) 快速检索
+
+version: "1.0"
+last_updated: "2026-05-07"
+
+RE:
+  cases:
+    - case_id: EMC_RE_GSM900_001
+      modulation: GSM900
+      scenario: "Idle + Charging + Rear camera + WiFi/BT/NFC/GPS on + SIM1"
+      power_condition: "The initial charge is less than 10%"
+      antenna: MAIN
+      freq_coverage: 30MHz-6GHz
+    - case_id: EMC_RE_LTE_B41_002
+      modulation: LTE B41
+      scenario: "Link + 3.5 Earphone + Charging/TypeC Earphone + Front camera + WiFi/BT/GPS/NFC on + SIM1 + Play MP3"
+      antenna: MAIN
+    - case_id: EMC_RE_WCDMA_B1_003
+      modulation: WCDMA B1
+      scenario: "Link + Charging + MoviePlay (Max volume) + WiFi/BT/GPS/NFC on + SIM1"
+      antenna: MAIN
+    - case_id: EMC_RE_USB_data_007
+      modulation: USB
+      scenario: "USB data from notebook to phone (USB 2.0 / USB 3.0)"
+      antenna: MAIN
+    - case_id: EMC_RE_Reverse_charging_009
+      modulation: 反向充电
+      scenario: "Reverse charging phone to phone"
+    - case_id: EMC_RE_Wireless_charging_010
+      modulation: GSM900
+      scenario: "Idle + Wireless charging + WiFi/BT/GPS/NFC on + SIM1"
+    - case_id: EMC_RE_USB30_DP_012
+      scenario: "USB 3.0 DP projection screen + movieplay (Max volume)"
+
+CE:
+  cases:
+    - case_id: EMC_CE_GSM900_001
+      modulation: GSM900
+      scenario: "Idle + Charging + Rear camera + WiFi/BT/NFC/GPS on + SIM1"
+      antenna: MAIN
+    - case_id: EMC_CE_WCDMA_B1_002
+      modulation: WCDMA B1
+      scenario: "Link + Charging + Front camera + WiFi/BT/GPS/NFC on + SIM1"
+    - case_id: EMC_CE_LTE_B1_003
+      modulation: LTE B1
+      scenario: "Link + Charging + MoviePlay + WiFi/BT/GPS/NFC on + SIM1"
+    - case_id: EMC_CE_GSM900_004
+      modulation: GSM900
+      scenario: "Idle + Charging + WiFi/BT/NFC/GPS on + SIM1 | 120V 60Hz"
+
+RS:
+  cases:
+    - case_id: EMC_RS_GSM900_001
+      modulation: GSM900
+      scenario: "Link + Telephone receiver + Charging + Front camera + WiFi/BT/GPS/NFC on + SIM1"
+      antenna: MAIN
+    - case_id: EMC_RS_WCDMA_B1_003
+      modulation: WCDMA B1
+      scenario: "Link + Charging + Rear camera + WiFi/BT/GPS/NFC on + SIM1"
+    - case_id: EMC_RS_LTE_B1_004
+      modulation: LTE B1
+      scenario: "Link + Charging + MoviePlay + WiFi/BT/GPS/NFC on + SIM1"
+    - case_id: EMC_RS_Reverse_charging_005
+      modulation: 反向充电
+    - case_id: EMC_RS_Color_Bar_007
+      modulation: Color Bar
+      scenario: "TypeC to 3.5 Earphone Port + Audio mode"
+      note: "国际项目平板的 Color bar 委外"
+
+CS:
+  cases:
+    - case_id: EMC_CS_GSM900_001
+      modulation: GSM900
+      scenario: "Link + Telephone receiver + Charging + Front camera"
+    - case_id: EMC_CS_WCDMA_B1_003
+      modulation: WCDMA B1
+    - case_id: EMC_CS_LTE_B1_004
+      modulation: LTE B1
+    - case_id: EMC_CS_Color_Bar_006
+      modulation: Color Bar
+      scenario: "3.5 Earphone Port + Charging + Audio mode"
+
+RSE:
+  notes: |
+    RSE 测试用例不在 docx 中列出固定表，但遵循以下规则：
+    - 蜂窝网 (GSM/WCDMA/LTE/NR): 信令测试，综测仪建立连接，测试样机支持 band 的中信道
+      - GSM/WCDMA: 上下天线 (MAIN/DIV) 都测
+      - LTE: 上下 + UL 支持 4 根天线的 band 第 3、4 根天线也测
+      - NR SA: 国内版仅测下天线 + 不锁天线；其他版本同 LTE
+    - BT/WIFI: 非信令测试，EUT 强发信号。国内版/平板无需测 BT/WIFI
+    - 印度/日本版测试 Case 与主版相同，国际版 Case 较多
+  sift_rules:
+    国内版:
+      rule: "RSE 不加充电器测试，直接测 Y 面即可"
+    其他版本:
+      rule: "加充电器 + 耳机（若有 3.5 孔）；需要 X/Y/Z 三面筛面（FCC ANSI C63.10-2009 §6.3.2）"
+      multi_vendor: "若充电器/数据线有 2 厂商，则 1 供测下天线 + 第 3 根天线；2 供测上天线 + 第 4 根天线"
+
+# ─── 测试模式选择 ───
+test_modes:
+  RE:
+    default: "满配置、满负荷的工作状态"
+  RSE:
+    蜂窝:
+      信令: true
+      中信道: true
+    WiFi/BT:
+      信令: false
+      强发: true
+  RS:
+    GSM: "语音模式（通过语音输出电平判定 -35 dB）"
+    WCDMA/LTE/NR: "数据传输模式（吞吐量 ≥ 95% 参考最大值）"
+  CS: 同 RS

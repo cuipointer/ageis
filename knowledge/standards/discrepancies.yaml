@@ -1,0 +1,158 @@
+# 中国 CCC / 欧盟 CE / 美国 FCC 认证差异清单
+# 数据源：docx (DrLedxhd2oUdTexqnpkcpIo4nVd) §2.2 / §2.4 / §2.5 的 callout
+# 维护规范：新增差异必须提供 source_doc_section 指向原文位置
+
+version: "1.0"
+last_updated: "2026-05-07"
+source_doc: DrLedxhd2oUdTexqnpkcpIo4nVd
+
+discrepancies:
+
+  # ─── RSE 限值差异 ───
+  - id: DIFF-RSE-001
+    test: RSE
+    dimension: 测试频率上限
+    china:
+      source: YD/T 系列 + 多标准叠加
+      rule: "最高测试频率 = max(12750 MHz, 工作频率 × 5)"
+    eu:
+      source: EN301908-1 等 ETSI 族
+      rule: "按 EN 标准分频段规则，与中国不完全一致"
+    impact: 国内项目需核对频率覆盖到 12.75 GHz 或 5 次谐波
+    source_doc_section: "2.2.1"
+    applies_to: [所有制式]
+
+  - id: DIFF-RSE-002
+    test: RSE
+    dimension: 限值
+    china:
+      rule: "NR FR1 n41 业务模式 1GHz~12.75GHz 限值 A"
+    eu:
+      rule: "NR FR1 n41 业务模式 1GHz~12.75GHz 限值 B（更宽松或更严，以具体数值为准）"
+    impact: FR1 n41 设计需同时满足两套限值，取严
+    source_doc_section: "2.2.1"
+    applies_to: [NR]
+
+  - id: DIFF-RSE-003
+    test: RSE
+    dimension: 限值
+    china:
+      rule: "NR FR2 7.25GHz~最高工作频率的2次谐波 限值 A"
+    eu:
+      rule: "NR FR2 7.25GHz~最高工作频率的2次谐波 限值 B"
+    impact: FR2 高频段限值不一致
+    source_doc_section: "2.2.1"
+    applies_to: [NR, FR2]
+
+  - id: DIFF-RSE-004
+    test: RSE
+    dimension: 限值
+    china:
+      rule: "空闲模式 GSM 限值 A"
+    eu:
+      rule: "空闲模式 GSM 限值 B"
+    source_doc_section: "2.2.1"
+    applies_to: [GSM, 空闲模式]
+
+  - id: DIFF-RSE-005
+    test: RSE
+    dimension: 限值
+    china:
+      rule: "空闲模式 NR FR2 限值 A"
+    eu:
+      rule: "空闲模式 NR FR2 限值 B"
+    source_doc_section: "2.2.1"
+    applies_to: [NR, FR2, 空闲模式]
+
+  # ─── RSE 无限值要求频段差异 ───
+  - id: DIFF-RSE-006
+    test: RSE
+    dimension: 无限值频段窗口
+    china:
+      rule: "WCDMA 业务模式：|f - fc| < 12.5 MHz 内限值无要求"
+    eu:
+      rule: "不同的窗口定义"
+    source_doc_section: "2.2.1"
+
+  # ─── RS 性能判据差异 ───
+  - id: DIFF-RS-001
+    test: RS
+    dimension: 性能判据
+    china:
+      source: "GB/T 22450.1 §8.2"
+      rule: "GSM 收信机工作在 GPRS/EGPRS 环回测试模式时，BLER < 10%"
+    eu:
+      source: "EN301489-52 起草版 §6.1"
+      rule: "未提出该要求"
+    impact: 国内版样机需额外验证 GPRS/EGPRS BLER
+    source_doc_section: "2.4.1"
+    applies_to: [GSM, GPRS, EGPRS]
+
+  - id: DIFF-RS-002
+    test: RS
+    dimension: 性能判据
+    china:
+      rule: "WCDMA/LTE/NR 语音模式下未要求 RXQUAL 指标"
+    eu:
+      source: "EN301489-52 起草版 §6.1"
+      rule: "WCDMA/LTE/NR 语音模式下，下行 RXQUAL ≤ 3"
+    impact: 出欧项目需额外验证下行 RXQUAL
+    source_doc_section: "2.4.1"
+    applies_to: [WCDMA, LTE, NR, 语音模式]
+
+  # ─── CS 性能判据差异（对应 RS） ───
+  - id: DIFF-CS-001
+    test: CS
+    dimension: 性能判据
+    china:
+      source: "GB/T 22450.1 §8.5"
+      rule: "GSM 工作在 GPRS/EGPRS 环回模式时 BLER < 10%"
+    eu:
+      source: "EN301489-52 起草版 §6.1"
+      rule: "未提出该要求"
+    source_doc_section: "2.5.1"
+    applies_to: [GSM, GPRS, EGPRS]
+
+  - id: DIFF-CS-002
+    test: CS
+    dimension: 性能判据
+    china:
+      rule: "WCDMA/LTE/NR 语音模式下未要求 RXQUAL 指标"
+    eu:
+      rule: "WCDMA/LTE/NR 语音模式下，下行 RXQUAL ≤ 3"
+    source_doc_section: "2.5.1"
+    applies_to: [WCDMA, LTE, NR, 语音模式]
+
+  # ─── RE 一致性（等同/修改关系） ───
+  - id: SAME-RE-001
+    test: RE
+    dimension: 限值
+    china:
+      source: "GB/T 9254.1（修改自 CISPR 32:2015）"
+    eu:
+      source: "CISPR 32 (EN55032)"
+    impact: 限值一致
+    source_doc_section: "2.1.1"
+    applies_to: [RE, 限值]
+    note: 实际差异极小，docx 明确"无重大修改"
+
+  # ─── CE 一致性 ───
+  - id: SAME-CE-001
+    test: CE
+    dimension: 限值
+    china:
+      source: "GB/T 9254.1（修改自 CISPR 32:2015）"
+    eu:
+      source: "CISPR 32 (EN55032)"
+    impact: 限值一致
+    source_doc_section: "2.3.1"
+
+  # ─── 测试环境差异（非限值但影响布置） ───
+  - id: DIFF-ENV-001
+    test: [RE, RSE]
+    dimension: 测试场地
+    china_eu_common:
+      rule: "我米实际：FAR 或 OATS/SAC（铺吸波）"
+    fcc:
+      rule: "ANSI C63.4 / C63.10 对场地有额外规定"
+    source_doc_section: "2.1.2, 2.2.2"

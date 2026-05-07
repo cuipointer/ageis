@@ -1,0 +1,194 @@
+# 测试布置要求（共享规则）
+# 数据源：docx §2.1.2 / §2.2.2 / §2.3.2 / §2.4.2 / §2.5.2 + 表 D.2
+# 用途：standards-advisor 回答布置类问题
+
+version: "1.0"
+last_updated: "2026-05-07"
+
+# ─── 通用原则 ───
+principles:
+  - "所有 EUT 测试应在符合典型配置和使用方式的布置下进行"
+  - "测试布置应不会导致测得的 EUT 发射减小（RE/CE）"
+  - "EUT 受试面应与 UFA 重合（RS）"
+
+# ─── 间距要求（表 D.2 节选） ───
+spacing_table_D2:
+  D2.1:
+    item: "测试桌上任两单元间距"
+    value: "≥ 0.1 m"
+    tolerance: 10%
+    applies: [传导, 辐射]
+  D2.4:
+    item: "AMN 与 EUT 间距"
+    value: "0.8 m"
+    tolerance: 10%
+    applies: [CE 传导]
+  D2.5:
+    item: "AMN 与本地 AE 间距"
+    value: "≥ 0.8 m"
+    tolerance: 10%
+    applies: [传导, 辐射]
+  D2.6:
+    item: "AAN 与 EUT 间距"
+    value: "0.8 m"
+    tolerance: 10%
+    applies: [CE 传导]
+  D2.10:
+    item: "1GHz 以下测量距离"
+    value: "3-10 m"
+    tolerance: "±0.1 m"
+    applies: [辐射]
+  D2.11:
+    item: "1GHz 以上测量距离"
+    value: "1-10 m"
+    tolerance: "±0.1 m"
+    applies: [辐射]
+  D2.12:
+    item: "EUT 与除 RGP 外金属表面的间距"
+    value: "≥ 0.8 m"
+    tolerance: 10%
+    applies: [CE 传导]
+  D2.13:
+    item: "落地式 EUT 与 RGP 之间绝缘支撑厚度"
+    value: "≤ 0.15 m"
+    tolerance: 10%
+  D2.14:
+    item: "辐射测量表面高度"
+    value: "0.8 m"
+    tolerance: "±0.01 m"
+  D2.15:
+    item: "传导测量桌面高度"
+    value: "0.8m 或 0.4m"
+    tolerance: "±0.01 m"
+    applies: [CE 传导]
+  D2.16:
+    item: "台式 EUT 与 RGP 间隔"
+    value: "0.4 m"
+    tolerance: 10%
+  D2.17:
+    item: "电缆垂落于试验桌背面部分与 RGP 间隔（非导电支撑）"
+    value: "RGP 以上 0.4 m"
+    tolerance: 10%
+
+# ─── RGP（参考接地平面）要求 ───
+RGP:
+  min_size_m: [2, 2]
+  margin_m: 0.5  # 各方向至少超出 EUT/AE/电缆 0.5m
+  method_1:
+    type: 垂直 RGP
+    vertical_distance_m: 0.4
+    notes: "EUT/AE/电缆距垂直 RGP 0.4m；AMN/AAN 应搭接到垂直 RGP"
+  method_2:
+    type: 水平 RGP
+    horizontal_distance_m: 0.4
+    notes: "EUT/AE/电缆放在水平 RGP 上方 0.4m"
+
+# ─── 桌子与材料要求 ───
+table:
+  typical_size_m: [1.5, 1.0]
+  material: 非导电（首选发泡聚苯乙烯）
+  reason: "最大限度减少试验桌对测量结果的影响"
+  note: "EUT 背面应与非导电桌后边沿对齐"
+
+# ─── 线缆处理 ───
+cable:
+  insulation_thickness_max_mm: 150
+  bundling:
+    method: 无感捆扎（最小可行弯曲半径折叠）
+    bundle_length_m: [0.3, 0.4]
+    shape: 8 字型
+    position: "电缆中心附近"
+  power_cable:
+    effective_length_m: [0.9, 1.1]   # 1m ±10%
+    if_short: "短于 0.8m 时用延长电缆"
+  exposed_length_m_in_FAR: 0.8   # 水平走线和垂直走线最短暴露长度
+
+# ─── RS 专用 UFA 要求 ───
+UFA:
+  preferred_size_m: [1.5, 1.5]
+  grid_spacing_m: 0.5
+  pass_criterion:
+    total_points: 16
+    passing_points_min: 12  # 75%
+    field_strength_tolerance_db: [0, 6]
+  distance_to_antenna_m: 3
+  probe_distance_min_m: 1
+  recalibration_cycle: 每年或环境改变时
+
+# ─── 暗室类型与能力 ───
+chamber_types:
+  SAC:
+    description: 半电波暗室（Semi-Anechoic Chamber）
+    simulates: OATS
+    sizes:
+      3m:
+        quiet_zone_shape: 圆柱
+        quiet_zone_diameter_m: 2
+        max_EUT_m: [1.414, 1.414]
+        load_capacity_ton: 1
+      5m:
+        quiet_zone_diameter_m: 3
+        max_EUT_m: [2.121, 2.121]
+        load_capacity_ton: 2
+      10m:
+        quiet_zone_diameter_m: 4
+        max_EUT_m: [2.828, 2.828]
+        load_capacity_ton: 3
+  FAR:
+    description: 全电波暗室（Fully Anechoic Chamber）
+    simulates: 自由空间
+    sizes:
+      3m:
+        quiet_zone_shape: 球
+        quiet_zone_diameter_m: 2
+        max_EUT_m: [1.414, 1.414, 1.414]
+      5m:
+        quiet_zone_diameter_m: 3
+        max_EUT_m: [2.121, 2.121, 2.121]
+      10m:
+        quiet_zone_diameter_m: 4
+        max_EUT_m: [2.828, 2.828, 2.828]
+  FSOATS:
+    description: 自由空间开阔试验场
+    simulates: FAR 或铺吸波的 SAC/OATS
+  OATS:
+    description: 开阔试验场
+    features: 平坦空旷、电导率均匀、无反射物
+  屏蔽室:
+    usage: [CE 传导, CS, ESD]
+    simulates: 隔离外界电磁干扰
+
+# ─── 检波方式 ───
+detection:
+  PK:
+    name: 峰值
+    speed: 最快
+    value_relation: ">= QP >= AV"
+  QP:
+    name: 准峰值
+    speed: 中
+    usage: RE 30MHz-1GHz 限值
+  AV:
+    name: 均值
+    speed: 慢
+    usage: RE 1GHz-6GHz 限值、CE 限值
+  RMS:
+    name: 均方根
+    usage: RSE 检波方式之一
+
+# ─── 测试测量流程（公共） ───
+measurement_flow:
+  step_1_pre:
+    name: 预测量 / 预扫
+    purpose: 找到给定工作模式中的最大辐射发射
+    detection: 峰值
+    scan_mode: 最大值保持
+  step_2_data_reduction:
+    name: 数据筛减
+    purpose: 减少待最终测量的信号数
+  step_3_final:
+    name: 最终测量
+    purpose: 测量发射最大值
+    criterion: 接近或超过限值的频率点至少测 15 秒（如读数波动）
+  step_4_report:
+    name: 数据处理与报告

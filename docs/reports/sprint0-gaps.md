@@ -41,10 +41,13 @@
 
 ### 数据底座
 
-- [ ] 飞书多维表 "EMC 问题单"：待 Owner 确认后创建
-- [ ] 飞书多维表 "异常事件登记"：同上
-- [ ] 飞书多维表 "测试计划表"：同上
-- [ ] `data/feishu-tables.yaml` 中 APP_TOKEN / TABLE_ID 回填
+- [x] 飞书多维表 "EMC 问题单"：`tblqwYmRIMx1XuOX`（2026-05-07）
+- [x] 飞书多维表 "异常事件登记"：`tbl35xBQ0TXJBdUa`
+- [x] 飞书多维表 "测试计划表"：`tblsyteYqIXDpzjw`
+- [x] `data/feishu-tables.yaml` 中 APP_TOKEN / TABLE_ID / field_ids 已回填
+- [x] 端到端写入验证：EMC-2026-00001 通过
+- [ ] 飞书表权限分享给团队（审核通过后按成员列表补充 `feishu perm add`）
+- [ ] 异常登记与计划表的 schema 反推（`knowledge/schemas/anomaly.yaml` / `plan.yaml`，Sprint 1）
 
 ### 工具脚本
 

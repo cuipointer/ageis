@@ -155,3 +155,14 @@ version: "2.1.0"
 ```
 
 Sprint 0 验收：**通过** ✅
+
+## 7. Sprint 0 完成增量
+
+| 交付物 | 状态 |
+|-|-|
+| Echo submodule 接入 | ✅ |
+| 6 Agent stub + 6 Command + 7 Skill + 3 Hook | ✅ |
+| 核心 schema（issue / feature-pack / case） | ✅ |
+| 飞书多维表数据底座（3 张表） | ✅ `Y45ebrtcLaCiUVsKUqWc0WtVnOg` |
+| 端到端写入验证 | ✅ EMC-2026-00001 已通过 |
+| `tools/harmonic_calc.py` 委派链路 | ✅ `19.2 MHz × 200 次 = 3840 MHz` 验证 |

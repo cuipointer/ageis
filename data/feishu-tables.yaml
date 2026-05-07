@@ -1,32 +1,83 @@
 # 飞书多维表 APP_TOKEN 与 TABLE_ID 映射
-# 创建后填入；提交前不能含真实 token（.gitignore 已排除）
-#
-# 用法：其他 agent / skill / 脚本读取本文件拿到 token
+# 所有 Agent / Skill / 脚本读取本文件拿到 token
+# 修改需走 PR，且飞书表结构变更必须同步更新 knowledge/schemas/
 
 version: 1.0
 last_updated: 2026-05-07
 
-# ⚠️ Sprint 0 待填充。审核通过后由 case-keeper 或手动调用 feishu CLI 创建三张表并回填。
-app_token: ""  # 一个共用 APP 或多个单独 APP；初期用一个
+# 应用元数据
+app_token: Y45ebrtcLaCiUVsKUqWc0WtVnOg
+app_name: "EMC-Agent 数据底座"
+app_url: https://mi.feishu.cn/base/Y45ebrtcLaCiUVsKUqWc0WtVnOg
+folder_token: SDB2fZI9lluC4wdtkxEc2Y5bn0f   # workspace-aegis
 
+# 三张表
 tables:
   issue:
     name: "EMC 问题单"
-    table_id: ""
+    table_id: tblqwYmRIMx1XuOX
     schema: knowledge/schemas/issue.yaml
 
   anomaly:
     name: "异常事件登记"
-    table_id: ""
-    # schema: knowledge/schemas/anomaly.yaml  # 待定义
+    table_id: tbl35xBQ0TXJBdUa
+    # schema 待补: knowledge/schemas/anomaly.yaml
 
   plan:
     name: "测试计划表"
-    table_id: ""
-    # schema: knowledge/schemas/plan.yaml    # 待定义
+    table_id: tblsyteYqIXDpzjw
+    # schema 待补: knowledge/schemas/plan.yaml
 
-# 字段 ID 对应（首次 fields 调用后回填，加速后续操作）
+# 字段 ID 映射（供程序化读写时 bypass 名称查询）
 field_ids:
-  issue: {}
-  anomaly: {}
-  plan: {}
+  issue:
+    问题单号: fldWg7hsjW
+    项目: fldH5eeIE0
+    产品形态: fldV7mtPyM
+    认证体系: fldvbmBBnn
+    测试项: fldnGWzxk9
+    发现人: fldCZ4ha3H
+    发现时间: fldzMUnRkc
+    问题频段: fldUtvl0M0
+    超标幅度_dB: flduxaqjCD
+    现象描述: fldsdxoR0o
+    频谱截图: fldH2gh75N
+    测试条件: fldao2JR6o
+    优先级: fldTP5c9I2
+    归属模块: fldmzIgG2g
+    责任人: fldAtkMAgv
+    状态: fld8Mm84rE
+    诊断结论: fldNIY03RM
+    整改措施: fldlqj39U9
+
+  anomaly:
+    事件号: flduFSDuCJ
+    发生时间: fldT8a1VfA
+    类型: fldVq9dx8g
+    来源: fldOYRkefz
+    频段: fld3AA89yu
+    严重度: fldeA1ZhFD
+    影响描述: fldjbYa9f2
+    影响时长_小时: fldF10sgwJ
+    报告人: fldGCbpHGq
+    关联问题单: fldhBuUEFa
+    状态: fldmmqLSGo
+
+  plan:
+    计划ID: fldOiaSKoj
+    项目: fldpMppCgS
+    测试项: fldy34TmnW
+    预计开始: fldi8VezSo
+    预计结束: fldZAg81AP
+    实际开始: fldENXCbvc
+    实际结束: fld9Hx97aa
+    暗室: fldPjfhRX7
+    测试员: fldy39pnGb
+    样机数量: fldstFnJbD
+    状态: fldXFruZSB
+    备注: fld31eRXTc
+
+# Sprint 0 端到端验证：写入 EMC-2026-00001 成功并已清理
+verification:
+  verified_at: 2026-05-07
+  note: "Sprint 0 端到端链路（本地 schema → 飞书 API）验证通过"

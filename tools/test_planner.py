@@ -20,6 +20,7 @@
     python3 tools/test_planner.py report --project AS2 --week 2026-W19
     python3 tools/test_planner.py weekly
 """
+
 from __future__ import annotations
 
 import argparse
@@ -28,7 +29,6 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
 
 try:
     import yaml  # type: ignore
@@ -62,6 +62,7 @@ def _field_text(v):
 
 
 # ────────────────────── plan ──────────────────────
+
 
 def cmd_plan(args: argparse.Namespace) -> int:
     matrix = _load_yaml(STD_DIR / "matrix.yaml")
@@ -104,7 +105,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
         "",
         f"**生成**：`tools/test_planner.py plan --product {product} --cert {cert} --test {test}`  ",
         f"**日期**：{datetime.now().strftime('%Y-%m-%d')}  ",
-        f"**状态**：初稿，待评审",
+        "**状态**：初稿，待评审",
         "",
         "---",
         "",
@@ -139,8 +140,10 @@ def cmd_plan(args: argparse.Namespace) -> int:
                     if isinstance(item, dict):
                         applies = ", ".join(item.get("applies_to") or [])
                         note = item.get("note", "")
-                        out.append(f"- `{item.get('standard')}` {f'({applies})' if applies else ''}"
-                                   + (f"  ⚠ {note}" if note else ""))
+                        out.append(
+                            f"- `{item.get('standard')}` {f'({applies})' if applies else ''}"
+                            + (f"  ⚠ {note}" if note else "")
+                        )
                     else:
                         out.append(f"- `{item}`")
             else:
@@ -165,15 +168,20 @@ def cmd_plan(args: argparse.Namespace) -> int:
         out.append("| 用例编号 | 制式 | 场景 | 天线 |")
         out.append("|-|-|-|-|")
         for c in case_node["cases"]:
-            out.append(f"| `{c.get('case_id','?')}` | {c.get('modulation','')} | "
-                       f"{c.get('scenario','')[:60]} | {c.get('antenna','')} |")
+            out.append(
+                f"| `{c.get('case_id','?')}` | {c.get('modulation','')} | "
+                f"{c.get('scenario','')[:60]} | {c.get('antenna','')} |"
+            )
     elif case_node.get("notes"):
         out.append(case_node["notes"])
     out.append("")
 
     # 中欧美差异（如适用）
-    relevant_diffs = [d for d in discr.get("discrepancies", [])
-                      if test == d.get("test") or test in (d.get("test") or [])]
+    relevant_diffs = [
+        d
+        for d in discr.get("discrepancies", [])
+        if test == d.get("test") or test in (d.get("test") or [])
+    ]
     if relevant_diffs:
         out.append("## 五、认证差异提示")
         out.append("")
@@ -218,6 +226,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
 
 
 # ────────────────────── report ──────────────────────
+
 
 def _parse_period(period: str | None) -> tuple[str, str]:
     """YYYY-WN → (start_iso, end_iso) 或 YYYY-MM-DD,YYYY-MM-DD。"""
@@ -312,7 +321,8 @@ def cmd_report(args: argparse.Namespace) -> int:
         f"# {args.project or '全项目'} EMC 测试周报 · {start} → {end}",
         "",
         f"**生成**：`tools/test_planner.py report --period {start},{end}"
-        + (f" --project {args.project}" if args.project else "") + "`  ",
+        + (f" --project {args.project}" if args.project else "")
+        + "`  ",
         f"**日期**：{datetime.now().strftime('%Y-%m-%d')}  ",
         "",
         "---",
@@ -355,7 +365,6 @@ def cmd_report(args: argparse.Namespace) -> int:
         out.append("")
 
     # 附：本期新入库案例
-    from pathlib import Path
     cases_dir = ROOT / "knowledge" / "cases"
     recent_cases = []
     for p in sorted(cases_dir.glob("CASE-*.yaml")):
@@ -369,7 +378,9 @@ def cmd_report(args: argparse.Namespace) -> int:
                 ts = doc.get("closure", {}).get("closed_at", "")
             ts = str(ts)[:10]
             if ts >= start and ts <= end:
-                recent_cases.append((doc.get("case_id", "?"), doc.get("summary", ""), p.relative_to(ROOT)))
+                recent_cases.append(
+                    (doc.get("case_id", "?"), doc.get("summary", ""), p.relative_to(ROOT))
+                )
         except Exception:
             continue
     if recent_cases:
@@ -402,6 +413,7 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 # ────────────────────── weekly ──────────────────────
 
+
 def cmd_weekly(args: argparse.Namespace) -> int:
     today = datetime.now()
     year = today.year
@@ -417,6 +429,7 @@ def cmd_weekly(args: argparse.Namespace) -> int:
 
 # ────────────────────── main ──────────────────────
 
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -424,11 +437,17 @@ def main() -> int:
     p_plan = sub.add_parser("plan", help="生成测试方案")
     p_plan.add_argument("--product", required=True, choices=["手机", "平板", "其他"])
     p_plan.add_argument("--cert", required=True, choices=["CE", "FCC", "CCC"])
-    p_plan.add_argument("--test", required=True,
-                        choices=["RE", "RSE", "CE", "RS", "CS", "ESD", "EFT", "Dips", "Surges"])
+    p_plan.add_argument(
+        "--test",
+        required=True,
+        choices=["RE", "RSE", "CE", "RS", "CS", "ESD", "EFT", "Dips", "Surges"],
+    )
     p_plan.add_argument("-o", "--output", type=Path)
-    p_plan.add_argument("--template", action="store_true",
-                        help="用模板 knowledge/standards/templates/plan-<cert>.md")
+    p_plan.add_argument(
+        "--template",
+        action="store_true",
+        help="用模板 knowledge/standards/templates/plan-<cert>.md",
+    )
     p_plan.set_defaults(func=cmd_plan)
 
     p_rep = sub.add_parser("report", help="生成测试报告初稿")

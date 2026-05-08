@@ -13,6 +13,7 @@
     python3 tools/case_keeper.py search --band W24 --scenario rc --degradation 5
     python3 tools/case_keeper.py list
 """
+
 from __future__ import annotations
 
 import argparse
@@ -60,8 +61,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
             continue
 
         # 必填字段
-        for key in ["case_id", "summary", "feature_pack", "diagnosis",
-                    "rectification", "closure"]:
+        for key in ["case_id", "summary", "feature_pack", "diagnosis", "rectification", "closure"]:
             if key not in doc:
                 errors.append(f"{path}: 缺少必填字段 '{key}'")
 
@@ -132,9 +132,14 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     tid = cfg["tables"]["issue"]["table_id"]
     r = feishu_run(
         [
-            "bitable", "search", app, tid,
-            "--filter", f"问题单号={args.issue_id}",
-            "--page-size", "1",
+            "bitable",
+            "search",
+            app,
+            tid,
+            "--filter",
+            f"问题单号={args.issue_id}",
+            "--page-size",
+            "1",
         ]
     )
     records = r.get("records", [])
@@ -209,7 +214,7 @@ def cmd_ingest(args: argparse.Namespace) -> int:
         encoding="utf-8",
     )
     print(f"✅ 写入 {out_path}")
-    print(f"   ⚠️  建议人工 review 后再 commit：diagnosis.source 和整改措施需要补充")
+    print("   ⚠️  建议人工 review 后再 commit：diagnosis.source 和整改措施需要补充")
     return 0
 
 
@@ -241,8 +246,10 @@ def cmd_search(args: argparse.Namespace) -> int:
     print(f"命中 {len(hits)} 条（按相关度排序）：")
     for score, doc, p in hits[: args.top_k]:
         v = doc.get("feature_pack", {}).get("victim", {})
-        print(f"  [{score}] {doc['case_id']} · {v.get('band','?')}/{v.get('scenario','?')}"
-              f" · {v.get('degradation_db','?')} dB · {doc.get('summary','')}")
+        print(
+            f"  [{score}] {doc['case_id']} · {v.get('band','?')}/{v.get('scenario','?')}"
+            f" · {v.get('degradation_db','?')} dB · {doc.get('summary','')}"
+        )
         print(f"       {p.relative_to(ROOT)}")
     return 0
 

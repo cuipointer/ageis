@@ -16,6 +16,7 @@
     # 混合（关键字粗筛 + 向量精排）
     python3 tools/case_vector_index.py search "GPS 屏蔽" --band GL1 --top-k 3
 """
+
 from __future__ import annotations
 
 import argparse
@@ -42,6 +43,7 @@ def _tokenize(text: str) -> list[str]:
     tokens = []
     # 英文单词
     import re
+
     for w in re.findall(r"[a-z0-9]+", text):
         if len(w) >= 2:
             tokens.append(w)
@@ -108,14 +110,22 @@ def cmd_build(args: argparse.Namespace) -> int:
         vectors[cid] = vec
 
     INDEX_FILE.parent.mkdir(parents=True, exist_ok=True)
-    INDEX_FILE.write_text(json.dumps({
-        "version": 1,
-        "N": N,
-        "idf": idf,
-        "vectors": vectors,
-        "meta": {cid: {"path": d["path"], "summary": d["summary"], "victim": d["victim"]}
-                 for cid, d in docs.items()},
-    }, ensure_ascii=False), encoding="utf-8")
+    INDEX_FILE.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "N": N,
+                "idf": idf,
+                "vectors": vectors,
+                "meta": {
+                    cid: {"path": d["path"], "summary": d["summary"], "victim": d["victim"]}
+                    for cid, d in docs.items()
+                },
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
     print(f"✅ 索引已重建 {INDEX_FILE.relative_to(ROOT)}")
     print(f"   案例数: {N}  词项数: {len(idf)}")
     return 0
@@ -168,8 +178,10 @@ def cmd_search(args: argparse.Namespace) -> int:
     print(f"结果 (top-{args.top_k})：")
     for sim, cid, meta in scored[: args.top_k]:
         v = meta["victim"]
-        print(f"  [{sim:.3f}] {cid} · {v.get('band','?')}/{v.get('scenario','?')} ·"
-              f" {v.get('degradation_db','?')} dB")
+        print(
+            f"  [{sim:.3f}] {cid} · {v.get('band','?')}/{v.get('scenario','?')} ·"
+            f" {v.get('degradation_db','?')} dB"
+        )
         print(f"           {meta['summary'][:70]}")
         print(f"           {meta['path']}")
     return 0

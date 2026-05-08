@@ -4,9 +4,9 @@
 当前 Sprint 0 直接委派 Echo 原生实现，后续 Sprint 可在此扩展 EMC 专属能力
 （如交调、混频、带外泄露预估）。
 """
+
 from __future__ import annotations
 
-import os
 import subprocess
 import sys
 from pathlib import Path

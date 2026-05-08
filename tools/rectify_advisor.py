@@ -24,6 +24,7 @@
     # 触发案例入库
     python3 tools/rectify_advisor.py backfill EMC-2026-00002 --case-id CASE-2026-05-004
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,7 +32,7 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 try:
@@ -46,6 +47,7 @@ TABLES_YAML = ROOT / "data" / "feishu-tables.yaml"
 
 
 # ────────────────────── 工具 ──────────────────────
+
 
 def _feishu_run(args: list[str]) -> dict:
     r = subprocess.run(["feishu", *args], capture_output=True, text=True)
@@ -67,8 +69,9 @@ def _load_issue(issue_id: str) -> tuple[dict, str] | None:
     cfg = yaml.safe_load(TABLES_YAML.read_text())
     app = cfg["app_token"]
     tid = cfg["tables"]["issue"]["table_id"]
-    r = _feishu_run(["bitable", "search", app, tid,
-                     "--filter", f"问题单号={issue_id}", "--page-size", "1"])
+    r = _feishu_run(
+        ["bitable", "search", app, tid, "--filter", f"问题单号={issue_id}", "--page-size", "1"]
+    )
     recs = r.get("records", [])
     if not recs:
         return None
@@ -87,6 +90,7 @@ def _issue_to_query(fields: dict) -> str:
 
 
 # ────────────────────── recommend ──────────────────────
+
 
 def cmd_recommend(args: argparse.Namespace) -> int:
     # 构造 query + filter
@@ -122,8 +126,14 @@ def cmd_recommend(args: argparse.Namespace) -> int:
         return 2
 
     # 调用向量检索
-    cmd = ["python3", str(ROOT / "tools/case_vector_index.py"),
-           "search", query, "--top-k", str(args.top_k)]
+    cmd = [
+        "python3",
+        str(ROOT / "tools/case_vector_index.py"),
+        "search",
+        query,
+        "--top-k",
+        str(args.top_k),
+    ]
     if band:
         cmd.extend(["--band", band])
     if scenario:
@@ -146,7 +156,7 @@ def cmd_recommend(args: argparse.Namespace) -> int:
     print(f"过滤: band={band or '*'} scenario={scenario or '*'}")
     print(f"参考案例 top-{len(similar_ids)}: {', '.join(similar_ids)}\n")
 
-    measures_acc = defaultdict(list)   # (layer, description) → [actual_db]
+    measures_acc = defaultdict(list)  # (layer, description) → [actual_db]
     for cid in similar_ids:
         files = list(CASES_DIR.glob(f"{cid}-*.yaml"))
         if not files:
@@ -170,7 +180,9 @@ def cmd_recommend(args: argparse.Namespace) -> int:
     for (layer, desc), dbs in sorted_measures:
         avg_db = sum(dbs) / len(dbs)
         print(f"- [{layer}] {desc}")
-        print(f"    预估改善: {avg_db:.1f} dB  (基于 {len(dbs)} 条历史数据，范围 {min(dbs):.1f}-{max(dbs):.1f})")
+        print(
+            f"    预估改善: {avg_db:.1f} dB  (基于 {len(dbs)} 条历史数据，范围 {min(dbs):.1f}-{max(dbs):.1f})"
+        )
 
     print("\n## 建议验证顺序")
     print("1. 先试软件措施（零成本，可逆）")
@@ -181,6 +193,7 @@ def cmd_recommend(args: argparse.Namespace) -> int:
 
 
 # ────────────────────── verify ──────────────────────
+
 
 def cmd_verify(args: argparse.Namespace) -> int:
     improvement = args.before - args.after
@@ -194,7 +207,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
     print(f"  阈值:   ≥ {threshold:.1f} dB (达到此值即视为通过)")
 
     if improvement >= threshold:
-        print(f"  结论:   ✅ 达标，可关单")
+        print("  结论:   ✅ 达标，可关单")
         if args.issue_id and args.write_back:
             cfg = yaml.safe_load(TABLES_YAML.read_text())
             app = cfg["app_token"]
@@ -202,21 +215,34 @@ def cmd_verify(args: argparse.Namespace) -> int:
             hit = _load_issue(args.issue_id)
             if hit:
                 _, rid = hit
-                _feishu_run(["bitable", "update-record", app, tid, rid,
-                             "--fields",
-                             json.dumps({"状态": "已关单",
-                                        "整改措施": f"改善 {improvement:.1f} dB（{args.before}→{args.after}），验证通过"},
-                                       ensure_ascii=False)])
-                print(f"  回写:   ✅ 问题单状态已更新为'已关单'")
+                _feishu_run(
+                    [
+                        "bitable",
+                        "update-record",
+                        app,
+                        tid,
+                        rid,
+                        "--fields",
+                        json.dumps(
+                            {
+                                "状态": "已关单",
+                                "整改措施": f"改善 {improvement:.1f} dB（{args.before}→{args.after}），验证通过",
+                            },
+                            ensure_ascii=False,
+                        ),
+                    ]
+                )
+                print("  回写:   ✅ 问题单状态已更新为'已关单'")
         return 0
     else:
         gap = threshold - improvement
         print(f"  结论:   ❌ 未达标，缺口 {gap:.1f} dB")
-        print(f"  建议:   追加整改措施，重新执行 recommend 获取补充方案")
+        print("  建议:   追加整改措施，重新执行 recommend 获取补充方案")
         return 1
 
 
 # ────────────────────── backfill ──────────────────────
+
 
 def cmd_backfill(args: argparse.Namespace) -> int:
     """简化包装：调用 case_keeper ingest。"""
@@ -243,13 +269,15 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     r = subprocess.run(cmd)
     if r.returncode == 0:
         # 同步重建向量索引
-        subprocess.run(["python3", str(ROOT / "tools/case_vector_index.py"), "build"],
-                       capture_output=True)
+        subprocess.run(
+            ["python3", str(ROOT / "tools/case_vector_index.py"), "build"], capture_output=True
+        )
         print("✅ 案例入库完成；向量索引已重建")
     return r.returncode
 
 
 # ────────────────────── main ──────────────────────
+
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)

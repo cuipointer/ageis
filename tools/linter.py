@@ -19,6 +19,7 @@
     python3 tools/linter.py --path knowledge/cases/CASE-xxx.yaml  # 单文件
     python3 tools/linter.py --strict                               # 警告也算失败
 """
+
 from __future__ import annotations
 
 import argparse
@@ -36,8 +37,7 @@ except ImportError:
 ROOT = Path(__file__).parent.parent
 KNOW = ROOT / "knowledge"
 VALID_BANDS = {"W24", "W5", "LLB", "LMB", "LHB", "GL1", "GL5", "NORMAL"}
-VALID_SCENARIOS = {"normal", "lcd", "ddr", "video", "vib", "fc", "rc",
-                   "charger", "usb"}
+VALID_SCENARIOS = {"normal", "lcd", "ddr", "video", "vib", "fc", "rc", "charger", "usb"}
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -61,10 +61,10 @@ def _load(p: Path) -> Any:
 
 # ────────────────── 检查 ──────────────────
 
+
 def check_cases() -> None:
     cases_dir = KNOW / "cases"
-    required = ["case_id", "summary", "feature_pack", "diagnosis",
-                "rectification", "closure"]
+    required = ["case_id", "summary", "feature_pack", "diagnosis", "rectification", "closure"]
     for p in cases_dir.glob("CASE-*.yaml"):
         doc = _load(p)
         if not doc:
@@ -87,9 +87,8 @@ def check_cases() -> None:
             W(f"{rel}: victim.scenario '{sc}' 非预期枚举")
         # sop_refs 存在性（Echo submodule 下；文件可能带 SOP- 前缀）
         for sop_id in doc.get("diagnosis", {}).get("sop_refs") or []:
-            echo_sops = (
-                list((ROOT / "vendor/echo/knowledge/sops").rglob(f"{sop_id}*.md"))
-                + list((ROOT / "vendor/echo/knowledge/sops").rglob(f"SOP-{sop_id}*.md"))
+            echo_sops = list((ROOT / "vendor/echo/knowledge/sops").rglob(f"{sop_id}*.md")) + list(
+                (ROOT / "vendor/echo/knowledge/sops").rglob(f"SOP-{sop_id}*.md")
             )
             if not echo_sops:
                 W(f"{rel}: sop_ref '{sop_id}' 在 vendor/echo/ 未找到文件")
@@ -184,11 +183,11 @@ def check_feishu_tables() -> None:
 
 # ────────────────── main ──────────────────
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--path", help="仅检查单个文件（未实现，占位）")
-    parser.add_argument("--strict", action="store_true",
-                        help="警告视为失败")
+    parser.add_argument("--strict", action="store_true", help="警告视为失败")
     args = parser.parse_args()
 
     check_cases()

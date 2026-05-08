@@ -14,13 +14,14 @@
 
 飞书表配置来源: data/feishu-tables.yaml
 """
+
 from __future__ import annotations
 
 import argparse
 import json
 import subprocess
 import sys
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -86,10 +87,16 @@ def next_issue_number(cfg: dict) -> str:
     prefix = f"EMC-{year}-"
     r = feishu_run(
         [
-            "bitable", "search", app, tid,
-            "--filter", f"问题单号~{prefix}",
-            "--fields", "问题单号",
-            "--page-size", "500",
+            "bitable",
+            "search",
+            app,
+            tid,
+            "--filter",
+            f"问题单号~{prefix}",
+            "--fields",
+            "问题单号",
+            "--page-size",
+            "500",
         ]
     )
     nums = []
@@ -99,7 +106,7 @@ def next_issue_number(cfg: dict) -> str:
             s = "".join(x.get("text", "") for x in s)
         if s.startswith(prefix):
             try:
-                nums.append(int(s[len(prefix):]))
+                nums.append(int(s[len(prefix) :]))
             except ValueError:
                 pass
     nxt = (max(nums) if nums else 0) + 1
@@ -116,8 +123,16 @@ def cmd_create(args: argparse.Namespace) -> int:
     elif args.interactive:
         fields = {}
         print("进入交互式问题单录入（空行跳过）")
-        for k in ["产品形态", "认证体系", "测试项", "问题频段",
-                  "超标幅度_dB", "现象描述", "测试条件", "优先级"]:
+        for k in [
+            "产品形态",
+            "认证体系",
+            "测试项",
+            "问题频段",
+            "超标幅度_dB",
+            "现象描述",
+            "测试条件",
+            "优先级",
+        ]:
             v = input(f"  {k}: ").strip()
             if v:
                 fields[k] = float(v) if k == "超标幅度_dB" else v
@@ -136,8 +151,12 @@ def cmd_create(args: argparse.Namespace) -> int:
 
     r = feishu_run(
         [
-            "bitable", "create-record", app, tid,
-            "--fields", json.dumps(fields, ensure_ascii=False),
+            "bitable",
+            "create-record",
+            app,
+            tid,
+            "--fields",
+            json.dumps(fields, ensure_ascii=False),
         ]
     )
     rec_id = r.get("record", {}).get("record_id", "")
@@ -150,9 +169,14 @@ def _find_by_issue_id(cfg: dict, issue_id: str) -> dict | None:
     tid = cfg["tables"]["issue"]["table_id"]
     r = feishu_run(
         [
-            "bitable", "search", app, tid,
-            "--filter", f"问题单号={issue_id}",
-            "--page-size", "5",
+            "bitable",
+            "search",
+            app,
+            tid,
+            "--filter",
+            f"问题单号={issue_id}",
+            "--page-size",
+            "5",
         ]
     )
     records = r.get("records", [])
@@ -252,8 +276,13 @@ def cmd_update(args: argparse.Namespace) -> int:
 
     feishu_run(
         [
-            "bitable", "update-record", app, tid, rec["record_id"],
-            "--fields", json.dumps(updates, ensure_ascii=False),
+            "bitable",
+            "update-record",
+            app,
+            tid,
+            rec["record_id"],
+            "--fields",
+            json.dumps(updates, ensure_ascii=False),
         ]
     )
     print(f"✅ 已更新 {args.issue_id}: {list(updates.keys())}")
@@ -275,9 +304,14 @@ def cmd_overdue_check(args: argparse.Namespace) -> int:
     tid = cfg["tables"]["issue"]["table_id"]
     r = feishu_run(
         [
-            "bitable", "search", app, tid,
-            "--filter", "状态!=已关单",
-            "--page-size", "500",
+            "bitable",
+            "search",
+            app,
+            tid,
+            "--filter",
+            "状态!=已关单",
+            "--page-size",
+            "500",
         ]
     )
     overdue = [rec for rec in r.get("records", []) if _is_overdue(rec)]
@@ -295,7 +329,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_create = sub.add_parser("create", help="创建问题单")
-    p_create.add_argument("--fields", type=str, help='JSON 字段对象')
+    p_create.add_argument("--fields", type=str, help="JSON 字段对象")
     p_create.add_argument("--interactive", action="store_true")
     p_create.set_defaults(func=cmd_create)
 
@@ -314,7 +348,7 @@ def main() -> int:
     p_update.add_argument("--status")
     p_update.add_argument("--diagnosis")
     p_update.add_argument("--rectification")
-    p_update.add_argument("--field", action="append", help='key=value 格式，可重复')
+    p_update.add_argument("--field", action="append", help="key=value 格式，可重复")
     p_update.set_defaults(func=cmd_update)
 
     p_close = sub.add_parser("close", help="关单（update 的快捷方式）")

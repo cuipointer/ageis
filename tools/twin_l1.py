@@ -17,6 +17,7 @@
     python3 tools/twin_l1.py show --latest
     python3 tools/twin_l1.py replace --min-samples 30
 """
+
 from __future__ import annotations
 
 import argparse
@@ -64,8 +65,9 @@ def cmd_aggregate(args: argparse.Namespace) -> int:
 
     # ─── 拉全量问题单 ───
     r = _feishu_run(["bitable", "search", app, issue_tid, "--page-size", "500"])
-    issues = [rec for rec in r.get("records", [])
-              if _field_text(rec.get("fields", {}).get("问题单号"))]
+    issues = [
+        rec for rec in r.get("records", []) if _field_text(rec.get("fields", {}).get("问题单号"))
+    ]
     # ─── 拉全量异常事件 ───
     r2 = _feishu_run(["bitable", "search", app, anomaly_tid, "--page-size", "500"])
     anomalies = r2.get("records", [])
@@ -82,7 +84,7 @@ def cmd_aggregate(args: argparse.Namespace) -> int:
         "by_test_item": {},
         "by_priority": {},
         "by_platform": {},
-        "close_cycle_days": {},   # 状态 → 平均天数
+        "close_cycle_days": {},  # 状态 → 平均天数
         "retest_rate": {},
     }
 
@@ -92,8 +94,7 @@ def cmd_aggregate(args: argparse.Namespace) -> int:
     by_prio = Counter()
     by_platform = Counter()
     status_counter = Counter()
-    close_cycles = []   # [(优先级, 天数)]
-    retest_events = 0
+    close_cycles = []  # [(优先级, 天数)]
     total_closed = 0
 
     for rec in issues:
@@ -113,8 +114,11 @@ def cmd_aggregate(args: argparse.Namespace) -> int:
             if found and last:
                 try:
                     f_dt = datetime.fromtimestamp(float(found) / 1000, tz=timezone.utc)
-                    l_dt = (datetime.fromisoformat(last.replace("Z", "+00:00"))
-                            if isinstance(last, str) else datetime.fromtimestamp(float(last) / 1000, tz=timezone.utc))
+                    l_dt = (
+                        datetime.fromisoformat(last.replace("Z", "+00:00"))
+                        if isinstance(last, str)
+                        else datetime.fromtimestamp(float(last) / 1000, tz=timezone.utc)
+                    )
                     days = (l_dt - f_dt).total_seconds() / 86400
                     if days >= 0:
                         close_cycles.append((f.get("优先级", "P?"), days))
@@ -160,10 +164,13 @@ def cmd_aggregate(args: argparse.Namespace) -> int:
         "issue_sample_size": len(issues),
         "anomaly_sample_size": len(anomalies),
         "close_cycle_sample_size": len(close_cycles),
-        "recommendation":
-            "充足（样本≥200）" if len(issues) >= 200 else
-            ("中等（样本≥30，可用于粗略排程）" if len(issues) >= 30 else
-             "不足，建议回落到专家先验 priors.yaml"),
+        "recommendation": "充足（样本≥200）"
+        if len(issues) >= 200
+        else (
+            "中等（样本≥30，可用于粗略排程）"
+            if len(issues) >= 30
+            else "不足，建议回落到专家先验 priors.yaml"
+        ),
     }
 
     # ─── 写入 ───
@@ -204,21 +211,28 @@ def cmd_replace(args: argparse.Namespace) -> int:
     snap = yaml.safe_load(files[-1].read_text(encoding="utf-8"))
     sample = snap.get("confidence", {}).get("issue_sample_size", 0)
     if sample < args.min_samples:
-        print(f"样本量 {sample} < --min-samples {args.min_samples}，拒绝替换；仍建议用 priors.yaml",
-              file=sys.stderr)
+        print(
+            f"样本量 {sample} < --min-samples {args.min_samples}，拒绝替换；仍建议用 priors.yaml",
+            file=sys.stderr,
+        )
         return 1
     OBSERVED.write_text(
-        yaml.safe_dump({
-            "version": "1.0",
-            "last_updated": datetime.now().strftime("%Y-%m-%d"),
-            "source": "L1_aggregate",
-            "source_file": str(files[-1].relative_to(ROOT)),
-            **snap,
-        }, allow_unicode=True, sort_keys=False, width=120),
+        yaml.safe_dump(
+            {
+                "version": "1.0",
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+                "source": "L1_aggregate",
+                "source_file": str(files[-1].relative_to(ROOT)),
+                **snap,
+            },
+            allow_unicode=True,
+            sort_keys=False,
+            width=120,
+        ),
         encoding="utf-8",
     )
     print(f"✅ 已写入 {OBSERVED.relative_to(ROOT)}")
-    print(f"   下游 monte-carlo 可读取 observed.yaml 替代 priors.yaml")
+    print("   下游 monte-carlo 可读取 observed.yaml 替代 priors.yaml")
     return 0
 
 

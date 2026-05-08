@@ -16,6 +16,7 @@
     python3 tools/standards_tool.py version --standard EN301489-17 --used v3.1.0
     python3 tools/standards_tool.py audit
 """
+
 from __future__ import annotations
 
 import argparse
@@ -23,7 +24,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any
 
 try:
     import yaml  # type: ignore
@@ -57,6 +57,7 @@ def _std_md_path(cert: str, standard_id: str) -> Path | None:
 
 # ────────────────────── lookup ──────────────────────
 
+
 def cmd_lookup(args: argparse.Namespace) -> int:
     idx = _load("index")
     mat = _load("matrix")
@@ -64,8 +65,7 @@ def cmd_lookup(args: argparse.Namespace) -> int:
 
     if args.standard:
         # 按标准号精确或模糊查
-        hits = {k: v for k, v in standards.items()
-                if args.standard.lower() in k.lower()}
+        hits = {k: v for k, v in standards.items() if args.standard.lower() in k.lower()}
         if not hits:
             print(f"未找到 {args.standard}", file=sys.stderr)
             return 1
@@ -88,8 +88,10 @@ def cmd_lookup(args: argparse.Namespace) -> int:
                         note = item.get("note", "")
                         meta = standards.get(sid, {})
                         status = meta.get("status", "?")
-                        print(f"    - {sid} (status={status}, applies={applies})"
-                              + (f"  ⚠ {note}" if note else ""))
+                        print(
+                            f"    - {sid} (status={status}, applies={applies})"
+                            + (f"  ⚠ {note}" if note else "")
+                        )
                     else:
                         meta = standards.get(item, {})
                         print(f"    - {item} (status={meta.get('status','?')})")
@@ -112,14 +114,15 @@ def cmd_lookup(args: argparse.Namespace) -> int:
     if args.applies_to:
         # 按制式查
         keyword = args.applies_to
-        hits = {k: v for k, v in standards.items()
-                if keyword in v.get("applies_to", [])}
+        hits = {k: v for k, v in standards.items() if keyword in v.get("applies_to", [])}
         if not hits:
             print(f"未找到覆盖 {keyword} 的标准", file=sys.stderr)
             return 1
         print(f"覆盖 {keyword} 的标准（{len(hits)} 条）：")
         for sid, meta in hits.items():
-            print(f"  - {sid} @ {meta.get('version','?')} [{meta.get('cert','?')}] ({meta.get('status','?')})")
+            print(
+                f"  - {sid} @ {meta.get('version','?')} [{meta.get('cert','?')}] ({meta.get('status','?')})"
+            )
         return 0
 
     print("至少指定 --standard / --cert+--test / --test / --applies-to 之一", file=sys.stderr)
@@ -135,7 +138,9 @@ def _print_standard(sid: str, meta: dict) -> None:
     print(f"  适用: {', '.join(meta.get('applies_to', []))}")
     if meta.get("url"):
         print(f"  URL:  {meta['url']}")
-    cert_key = meta.get("cert") if isinstance(meta.get("cert"), str) else (meta.get("cert") or [""])[0]
+    cert_key = (
+        meta.get("cert") if isinstance(meta.get("cert"), str) else (meta.get("cert") or [""])[0]
+    )
     md = _std_md_path(cert_key, sid) if cert_key else None
     if md:
         print(f"  摘要: {md}")
@@ -143,33 +148,34 @@ def _print_standard(sid: str, meta: dict) -> None:
 
 # ────────────────────── diff ──────────────────────
 
+
 def cmd_diff(args: argparse.Namespace) -> int:
     disc = _load("discrepancies")
     items = disc.get("discrepancies", [])
 
     filtered = items
     if args.test:
-        filtered = [i for i in filtered
-                    if args.test == i.get("test") or args.test in (i.get("test") or [])]
+        filtered = [
+            i for i in filtered if args.test == i.get("test") or args.test in (i.get("test") or [])
+        ]
     if args.dimension:
         filtered = [i for i in filtered if i.get("dimension") == args.dimension]
     if args.standard:
-        filtered = [i for i in filtered
-                    if args.standard in json.dumps(i, ensure_ascii=False)]
+        filtered = [i for i in filtered if args.standard in json.dumps(i, ensure_ascii=False)]
 
     print(f"差异条目: {len(filtered)}")
     for d in filtered:
         print(f"\n--- {d.get('id','?')} --- [{d.get('test','?')}] {d.get('dimension','?')}")
         if d.get("china"):
-            print(f"  中国 CCC:")
+            print("  中国 CCC:")
             for k, v in d["china"].items():
                 print(f"    {k}: {v}")
         if d.get("eu"):
-            print(f"  欧盟 CE:")
+            print("  欧盟 CE:")
             for k, v in d["eu"].items():
                 print(f"    {k}: {v}")
         if d.get("fcc"):
-            print(f"  美国 FCC:")
+            print("  美国 FCC:")
             for k, v in d["fcc"].items():
                 print(f"    {k}: {v}")
         if d.get("impact"):
@@ -180,6 +186,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
 
 
 # ────────────────────── version ──────────────────────
+
 
 def cmd_version(args: argparse.Namespace) -> int:
     idx = _load("index")
@@ -205,10 +212,10 @@ def cmd_version(args: argparse.Namespace) -> int:
     if args.used:
         print(f"  用户版本: {args.used}")
         if status == "superseded":
-            print(f"  ⚠️  该标准已废止，不建议引用")
+            print("  ⚠️  该标准已废止，不建议引用")
             return 1
         if args.used.strip() == current_ver.strip():
-            print(f"  ✅ 版本一致")
+            print("  ✅ 版本一致")
             return 0
         else:
             print(f"  ⚠️  版本不一致，建议升级到 {current_ver}")
@@ -217,6 +224,7 @@ def cmd_version(args: argparse.Namespace) -> int:
 
 
 # ────────────────────── audit ──────────────────────
+
 
 def cmd_audit(args: argparse.Namespace) -> int:
     idx = _load("index")
@@ -271,16 +279,23 @@ def cmd_audit(args: argparse.Namespace) -> int:
                     if item["standard"] not in standards:
                         missing.append((item["standard"], path))
                 elif isinstance(item, str) and re.match(r"[A-Z]", item):
-                    if (item in standards or item in non_standard_refs
-                            or item.startswith("(") or "_class" in item):
+                    if (
+                        item in standards
+                        or item in non_standard_refs
+                        or item.startswith("(")
+                        or "_class" in item
+                    ):
                         continue
                     missing.append((item, path))
+
     _collect(mat)
 
     # 只保留看起来像标准号的
-    missing = [m for m in missing
-               if re.match(r"(EN\d|GB|YD|IEC|CISPR|FCC|ANSI|ISO|3GPP|ITU)", m[0])
-               and m[0] not in standards]
+    missing = [
+        m
+        for m in missing
+        if re.match(r"(EN\d|GB|YD|IEC|CISPR|FCC|ANSI|ISO|3GPP|ITU)", m[0]) and m[0] not in standards
+    ]
     if missing:
         print(f"\n⚠️  matrix.yaml 中引用但 index.yaml 缺失 ({len(set(m[0] for m in missing))} 个):")
         seen = set()
@@ -295,6 +310,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 # ────────────────────── main ──────────────────────
 
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -302,8 +318,9 @@ def main() -> int:
     p_l = sub.add_parser("lookup", help="检索标准")
     p_l.add_argument("--standard")
     p_l.add_argument("--cert", choices=["CE", "FCC", "CCC"])
-    p_l.add_argument("--test", choices=["RE", "RSE", "CE", "RS", "CS",
-                                        "ESD", "EFT", "Dips", "Surges"])
+    p_l.add_argument(
+        "--test", choices=["RE", "RSE", "CE", "RS", "CS", "ESD", "EFT", "Dips", "Surges"]
+    )
     p_l.add_argument("--applies-to")
     p_l.set_defaults(func=cmd_lookup)
 

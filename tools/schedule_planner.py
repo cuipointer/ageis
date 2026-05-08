@@ -17,6 +17,7 @@
     python3 tools/schedule_planner.py conflicts --period 2026-05-08,2026-05-15
     python3 tools/schedule_planner.py dry-plan -f draft-plan.yaml
 """
+
 from __future__ import annotations
 
 import argparse
@@ -26,7 +27,6 @@ import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
 
 try:
     import yaml  # type: ignore
@@ -78,24 +78,25 @@ def _fetch_plans() -> list[dict]:
         end = _parse_ts(f.get("预计结束"))
         if not start or not end:
             continue
-        out.append({
-            "record_id": rec["record_id"],
-            "plan_id": _field_text(f.get("计划ID")),
-            "project": f.get("项目", ""),
-            "test_item": f.get("测试项", ""),
-            "start": start,
-            "end": end,
-            "chamber": f.get("暗室", ""),
-            "testers": f.get("测试员") or [],  # 人员字段为数组
-            "sample_qty": f.get("样机数量", 1),
-            "status": f.get("状态", ""),
-            "note": _field_text(f.get("备注", "")),
-        })
+        out.append(
+            {
+                "record_id": rec["record_id"],
+                "plan_id": _field_text(f.get("计划ID")),
+                "project": f.get("项目", ""),
+                "test_item": f.get("测试项", ""),
+                "start": start,
+                "end": end,
+                "chamber": f.get("暗室", ""),
+                "testers": f.get("测试员") or [],  # 人员字段为数组
+                "sample_qty": f.get("样机数量", 1),
+                "status": f.get("状态", ""),
+                "note": _field_text(f.get("备注", "")),
+            }
+        )
     return out
 
 
-def _overlap(a_start: datetime, a_end: datetime,
-             b_start: datetime, b_end: datetime) -> bool:
+def _overlap(a_start: datetime, a_end: datetime, b_start: datetime, b_end: datetime) -> bool:
     return a_start < b_end and b_start < a_end
 
 
@@ -113,23 +114,24 @@ def _detect_conflicts(plans: list[dict]) -> list[dict]:
         items.sort(key=lambda x: x["start"])
         for i in range(len(items)):
             for j in range(i + 1, len(items)):
-                if _overlap(items[i]["start"], items[i]["end"],
-                            items[j]["start"], items[j]["end"]):
-                    conflicts.append({
-                        "resource_type": "暗室",
-                        "resource": chamber,
-                        "items": [items[i]["plan_id"], items[j]["plan_id"]],
-                        "projects": [items[i]["project"], items[j]["project"]],
-                        "overlap_start": max(items[i]["start"], items[j]["start"]),
-                        "overlap_end": min(items[i]["end"], items[j]["end"]),
-                    })
+                if _overlap(items[i]["start"], items[i]["end"], items[j]["start"], items[j]["end"]):
+                    conflicts.append(
+                        {
+                            "resource_type": "暗室",
+                            "resource": chamber,
+                            "items": [items[i]["plan_id"], items[j]["plan_id"]],
+                            "projects": [items[i]["project"], items[j]["project"]],
+                            "overlap_start": max(items[i]["start"], items[j]["start"]),
+                            "overlap_end": min(items[i]["end"], items[j]["end"]),
+                        }
+                    )
 
     # ─── 测试员冲突 ───
     by_tester: dict[str, list[dict]] = defaultdict(list)
     for p in plans:
         if p["status"] in ("已取消",):
             continue
-        for t in (p["testers"] or []):
+        for t in p["testers"] or []:
             tid = t.get("id", "") if isinstance(t, dict) else str(t)
             if tid:
                 by_tester[tid].append(p)
@@ -138,16 +140,17 @@ def _detect_conflicts(plans: list[dict]) -> list[dict]:
         items.sort(key=lambda x: x["start"])
         for i in range(len(items)):
             for j in range(i + 1, len(items)):
-                if _overlap(items[i]["start"], items[i]["end"],
-                            items[j]["start"], items[j]["end"]):
-                    conflicts.append({
-                        "resource_type": "测试员",
-                        "resource": tester_id,
-                        "items": [items[i]["plan_id"], items[j]["plan_id"]],
-                        "projects": [items[i]["project"], items[j]["project"]],
-                        "overlap_start": max(items[i]["start"], items[j]["start"]),
-                        "overlap_end": min(items[i]["end"], items[j]["end"]),
-                    })
+                if _overlap(items[i]["start"], items[i]["end"], items[j]["start"], items[j]["end"]):
+                    conflicts.append(
+                        {
+                            "resource_type": "测试员",
+                            "resource": tester_id,
+                            "items": [items[i]["plan_id"], items[j]["plan_id"]],
+                            "projects": [items[i]["project"], items[j]["project"]],
+                            "overlap_start": max(items[i]["start"], items[j]["start"]),
+                            "overlap_end": min(items[i]["end"], items[j]["end"]),
+                        }
+                    )
 
     return conflicts
 
@@ -163,15 +166,18 @@ def _parse_period_arg(period: str | None, default_days: int = 7) -> tuple[dateti
         return now, now + timedelta(days=default_days)
     if "," in period:
         a, b = period.split(",", 1)
-        return (datetime.strptime(a.strip(), "%Y-%m-%d").replace(tzinfo=tz),
-                datetime.strptime(b.strip(), "%Y-%m-%d").replace(tzinfo=tz) + timedelta(days=1))
+        return (
+            datetime.strptime(a.strip(), "%Y-%m-%d").replace(tzinfo=tz),
+            datetime.strptime(b.strip(), "%Y-%m-%d").replace(tzinfo=tz) + timedelta(days=1),
+        )
     # 单日
     d = datetime.strptime(period, "%Y-%m-%d").replace(tzinfo=tz)
     return d, d + timedelta(days=1)
 
 
-def _print_report(plans: list[dict], conflicts: list[dict],
-                  period_start: datetime, period_end: datetime) -> None:
+def _print_report(
+    plans: list[dict], conflicts: list[dict], period_start: datetime, period_end: datetime
+) -> None:
     print(f"== 排程检查 {period_start.date()} → {(period_end - timedelta(days=1)).date()} ==")
     print(f"  计划条目: {len(plans)}  冲突: {len(conflicts)}")
     if not plans:
@@ -179,18 +185,21 @@ def _print_report(plans: list[dict], conflicts: list[dict],
         return
     print("\n-- 本期计划 --")
     for p in sorted(plans, key=lambda x: x["start"]):
-        print(f"  [{p['project'] or '?'}] {p['test_item'] or '?'} "
-              f"{p['start'].strftime('%m-%d %H:%M')} ~ {p['end'].strftime('%m-%d %H:%M')} "
-              f"暗室={p['chamber'] or '-'} 状态={p['status'] or '-'}")
+        print(
+            f"  [{p['project'] or '?'}] {p['test_item'] or '?'} "
+            f"{p['start'].strftime('%m-%d %H:%M')} ~ {p['end'].strftime('%m-%d %H:%M')} "
+            f"暗室={p['chamber'] or '-'} 状态={p['status'] or '-'}"
+        )
     if not conflicts:
         print("\n✅ 无冲突")
         return
     print("\n⚠️  冲突清单:")
     for c in conflicts:
-        print(f"  - [{c['resource_type']}] {c['resource']}: "
-              f"{c['items']} 项目 {c['projects']}")
-        print(f"    重叠: {c['overlap_start'].strftime('%m-%d %H:%M')}"
-              f" → {c['overlap_end'].strftime('%m-%d %H:%M')}")
+        print(f"  - [{c['resource_type']}] {c['resource']}: " f"{c['items']} 项目 {c['projects']}")
+        print(
+            f"    重叠: {c['overlap_start'].strftime('%m-%d %H:%M')}"
+            f" → {c['overlap_end'].strftime('%m-%d %H:%M')}"
+        )
 
 
 def cmd_conflicts(args: argparse.Namespace) -> int:
@@ -219,18 +228,20 @@ def cmd_dry_plan(args: argparse.Namespace) -> int:
     draft = yaml.safe_load(draft_path.read_text(encoding="utf-8")) or {}
     draft_items = []
     for item in draft.get("plans") or []:
-        draft_items.append({
-            "plan_id": item.get("plan_id", "DRAFT"),
-            "project": item.get("project", ""),
-            "test_item": item.get("test_item", ""),
-            "start": datetime.fromisoformat(item["start"]),
-            "end": datetime.fromisoformat(item["end"]),
-            "chamber": item.get("chamber", ""),
-            "testers": [{"id": t} for t in (item.get("testers") or [])],
-            "sample_qty": item.get("sample_qty", 1),
-            "status": item.get("status", "已排期"),
-            "note": "draft",
-        })
+        draft_items.append(
+            {
+                "plan_id": item.get("plan_id", "DRAFT"),
+                "project": item.get("project", ""),
+                "test_item": item.get("test_item", ""),
+                "start": datetime.fromisoformat(item["start"]),
+                "end": datetime.fromisoformat(item["end"]),
+                "chamber": item.get("chamber", ""),
+                "testers": [{"id": t} for t in (item.get("testers") or [])],
+                "sample_qty": item.get("sample_qty", 1),
+                "status": item.get("status", "已排期"),
+                "note": "draft",
+            }
+        )
     existing = _fetch_plans()
     all_plans = existing + draft_items
     print(f"[dry-plan] 已有 {len(existing)} 条 + 草稿 {len(draft_items)} 条 = {len(all_plans)} 条")

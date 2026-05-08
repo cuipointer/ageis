@@ -13,10 +13,10 @@
     2. 异常事件登记
     3. 测试计划表
 """
+
 from __future__ import annotations
 
 import argparse
-import json
 import subprocess
 import sys
 from pathlib import Path
@@ -49,7 +49,9 @@ def cmd_check() -> int:
     cfg = load_tables_config()
     print(f"[check] app_token: {cfg.get('app_token') or '(未填)'}")
     for key, meta in cfg.get("tables", {}).items():
-        print(f"[check] {key:10s} name={meta['name']!r} table_id={meta.get('table_id') or '(未填)'}")
+        print(
+            f"[check] {key:10s} name={meta['name']!r} table_id={meta.get('table_id') or '(未填)'}"
+        )
     print("\nSprint 0 提示：审核通过后运行 --create")
     return 0
 
@@ -72,7 +74,8 @@ def cmd_verify() -> int:
         return 1
     r = subprocess.run(
         ["feishu", "bitable", "meta", app],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     )
     if r.returncode != 0:
         print(f"[verify] 访问失败: {r.stderr}", file=sys.stderr)

@@ -28,6 +28,7 @@
     Comments      → applies_to
     标准链接       → url
 """
+
 from __future__ import annotations
 
 import argparse
@@ -113,16 +114,18 @@ def parse_sheet(path: Path, area: str) -> list[dict]:
             # sheet 中版本列留空的多为现行标准，标为 current_no_version 而非 unknown
             status = "current_no_version"
 
-        out.append({
-            "area": area,
-            "cert": cert,
-            "category": category,
-            "standard_id": std_id,
-            "version": version,
-            "status": status,
-            "applies_to": _split_applies(cells[8]),
-            "url": _url(row[9]) if len(row) > 9 else "",
-        })
+        out.append(
+            {
+                "area": area,
+                "cert": cert,
+                "category": category,
+                "standard_id": std_id,
+                "version": version,
+                "status": status,
+                "applies_to": _split_applies(cells[8]),
+                "url": _url(row[9]) if len(row) > 9 else "",
+            }
+        )
     return out
 
 
@@ -178,7 +181,9 @@ def build_index(emc: list[dict], rse: list[dict]) -> dict:
     standards = {}
     for sid, rec in by_id.items():
         standards[sid] = {
-            "cert": sorted(rec["cert"]) if len(rec["cert"]) > 1 else (list(rec["cert"])[0] if rec["cert"] else ""),
+            "cert": sorted(rec["cert"])
+            if len(rec["cert"]) > 1
+            else (list(rec["cert"])[0] if rec["cert"] else ""),
             "area": sorted(rec["area"]),
             "category": sorted(rec["category"])[0] if rec["category"] else "",
             "version": rec["version"],
@@ -212,7 +217,9 @@ def build_index(emc: list[dict], rse: list[dict]) -> dict:
         "stats": {
             "total": len(standards),
             "current": sum(1 for s in standards.values() if s.get("status") == "current"),
-            "current_no_version": sum(1 for s in standards.values() if s.get("status") == "current_no_version"),
+            "current_no_version": sum(
+                1 for s in standards.values() if s.get("status") == "current_no_version"
+            ),
             "superseded": sum(1 for s in standards.values() if s.get("status") == "superseded"),
             "needs_verification": sum(1 for s in standards.values() if s.get("needs_verification")),
         },
@@ -233,7 +240,8 @@ def main() -> int:
         for sheet_name, out_path in [("EMC", args.emc), ("RSE", args.rse)]:
             r = subprocess.run(
                 ["feishu", "sheet", "read", SHEET_TOKEN, f"{sheet_name}!A1:J100"],
-                capture_output=True, text=True,
+                capture_output=True,
+                text=True,
             )
             out_path.write_text(r.stdout)
 
@@ -251,10 +259,15 @@ def main() -> int:
         for sid in old_ids & new_ids:
             if old_idx["standards"][sid].get("version") != new_idx["standards"][sid].get("version"):
                 version_changed.append(sid)
-        print(f"[diff] added={len(added)} removed={len(removed)} version_changed={len(version_changed)}")
-        if added: print(f"  added: {sorted(added)}")
-        if removed: print(f"  removed: {sorted(removed)}")
-        if version_changed: print(f"  version_changed: {version_changed}")
+        print(
+            f"[diff] added={len(added)} removed={len(removed)} version_changed={len(version_changed)}"
+        )
+        if added:
+            print(f"  added: {sorted(added)}")
+        if removed:
+            print(f"  removed: {sorted(removed)}")
+        if version_changed:
+            print(f"  version_changed: {version_changed}")
         return 1 if (added or removed or version_changed) else 0
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -264,7 +277,9 @@ def main() -> int:
     )
     s = new_idx["stats"]
     print(f"✅ {args.out} 写入完成")
-    print(f"   总数: {s['total']}  现行: {s['current']}  无版本: {s.get('current_no_version',0)}  废止: {s['superseded']}  待核实: {s.get('needs_verification',0)}")
+    print(
+        f"   总数: {s['total']}  现行: {s['current']}  无版本: {s.get('current_no_version',0)}  废止: {s['superseded']}  待核实: {s.get('needs_verification',0)}"
+    )
     return 0
 
 

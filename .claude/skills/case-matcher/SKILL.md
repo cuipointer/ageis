@@ -29,6 +29,26 @@ for h in hits:
 
 ## 当前状态
 
-Sprint 0：stub（案例库为空）
-Sprint 1：粗筛可用（3 个回填案例）
-Sprint 2：向量检索可用（sqlite-vec）
+- Sprint 0：stub
+- Sprint 1：粗筛可用（`tools/case_keeper.py search --band --scenario`）
+- **Sprint 2（已完成）**：轻量向量检索（`tools/case_vector_index.py`，TF-IDF + 字符 bigram，无外部依赖）
+
+## 调用方式
+
+```bash
+# 混合检索（向量 + 粗筛）
+python3 tools/case_vector_index.py search "后摄 WiFi 2.4G 恶化" --band W24 --top-k 3
+
+# 纯粗筛（无查询文本时）
+python3 tools/case_keeper.py search --band W24 --scenario rc --degradation 5
+```
+
+## 索引维护
+
+案例新增 / 修改后必须重建索引：
+
+```bash
+python3 tools/case_vector_index.py build
+```
+
+Hook `on-knowledge-change.sh` 在 `knowledge/cases/` 变更时自动触发（Sprint 2 起）。

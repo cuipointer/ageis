@@ -23,6 +23,10 @@ logs/runtime/
 # 知识库向量索引（本地生成）
 knowledge/.index/*.db
 knowledge/.index/*.sqlite*
+knowledge/.index/*.json
+
+# Claude Code 本地运行时
+.claude/scheduled_tasks.lock
 
 # 临时
 /tmp-*

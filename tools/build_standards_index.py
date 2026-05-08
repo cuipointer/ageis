@@ -110,7 +110,8 @@ def parse_sheet(path: Path, area: str) -> list[dict]:
             status = "superseded"
             version = ""
         elif not version:
-            status = "unknown"
+            # sheet 中版本列留空的多为现行标准，标为 current_no_version 而非 unknown
+            status = "current_no_version"
 
         out.append({
             "area": area,
@@ -186,6 +187,18 @@ def build_index(emc: list[dict], rse: list[dict]) -> dict:
             "url": rec["url"] or None,
         }
 
+    # 合并 extras.yaml
+    extras_path = ROOT / "knowledge" / "standards" / "extras.yaml"
+    if extras_path.exists():
+        extras = yaml.safe_load(extras_path.read_text()) or {}
+        for sid, rec in (extras.get("standards") or {}).items():
+            if sid in standards:
+                # 已从 sheet 拿到，保留 sheet 版本但用 extras 补缺
+                for k, v in rec.items():
+                    standards[sid].setdefault(k, v)
+            else:
+                standards[sid] = rec
+
     return {
         "version": "1.0",
         "last_updated": datetime.now().strftime("%Y-%m-%d"),
@@ -198,9 +211,10 @@ def build_index(emc: list[dict], rse: list[dict]) -> dict:
         },
         "stats": {
             "total": len(standards),
-            "current": sum(1 for s in standards.values() if s["status"] == "current"),
-            "superseded": sum(1 for s in standards.values() if s["status"] == "superseded"),
-            "unknown": sum(1 for s in standards.values() if s["status"] == "unknown"),
+            "current": sum(1 for s in standards.values() if s.get("status") == "current"),
+            "current_no_version": sum(1 for s in standards.values() if s.get("status") == "current_no_version"),
+            "superseded": sum(1 for s in standards.values() if s.get("status") == "superseded"),
+            "needs_verification": sum(1 for s in standards.values() if s.get("needs_verification")),
         },
         "standards": standards,
     }
@@ -250,7 +264,7 @@ def main() -> int:
     )
     s = new_idx["stats"]
     print(f"✅ {args.out} 写入完成")
-    print(f"   总数: {s['total']}  现行: {s['current']}  废止: {s['superseded']}  未知: {s['unknown']}")
+    print(f"   总数: {s['total']}  现行: {s['current']}  无版本: {s.get('current_no_version',0)}  废止: {s['superseded']}  待核实: {s.get('needs_verification',0)}")
     return 0
 
 

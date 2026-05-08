@@ -16,14 +16,35 @@ model: sonnet
 
 ## 工作流
 
-- 输入方案请求 → 读 `knowledge/standards/` 标准库 → 输出方案 Markdown
-- 输入测试周期 → 扫描对应问题单 → 生成报告初稿 → 落地到 `docs/reports/`
+### 方案生成（给定产品形态 + 目标市场 + 测试项）
+
+```
+1. 读 knowledge/standards/matrix.yaml 找出 (认证, 测试项) 的适用标准
+2. 对每条 standard_id 调用 tools/standards_tool.py lookup 拿元信息
+3. 读 knowledge/standards/shared/test-cases.yaml 选出应覆盖的用例
+4. 读 knowledge/standards/shared/test-limits.yaml 挂限值基线
+5. 检查 knowledge/standards/discrepancies.yaml，如目标含多市场 → 标注取严项
+6. 输出 Markdown 方案（docs/plans/plan-<project>-YYYY-WW.md）
+```
+
+### 报告生成（给定项目 + 周期）
+
+```
+1. feishu bitable search "EMC 问题单" 过滤项目 + 时间
+2. 合并频谱截图 / 整改记录
+3. 按 knowledge/standards/<cert>/ 的限值引用为每条问题标注依据
+4. 输出 docs/reports/report-<project>-YYYY-WW.md
+```
 
 ## 依赖
 
 - 飞书多维表："EMC 问题单"、"测试计划表"
 - 知识库：`knowledge/standards/`、`knowledge/platforms/`
+- 工具：`tools/standards_tool.py`（Sprint 2 已就绪）
+- Agent：`standards-advisor`（联动）
 
-## 当前状态（Sprint 0）
+## 当前状态
 
-Stub，Sprint 3 实现。当前仅读取需求并说明 Sprint 计划。
+- Sprint 0：stub
+- **Sprint 2（预连接）**：工作流已定义，标准库 / 标准工具就绪，只差主体实现
+- Sprint 3：实际生成功能落地 + 报告模板

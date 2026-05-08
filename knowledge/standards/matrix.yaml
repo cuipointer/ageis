@@ -51,9 +51,10 @@ RSE:
         applies_to: [WiFi_2_4G, BT]
       - standard: EN300440
         applies_to: [WiFi_6E, 5.8G]
-      - standard: EN30511
+      - standard: EN301511
         applies_to: [GSM]
-    method: [ITU-R SM.329, CISPR 16-2-3]
+        note: "docx §2.2.1 原写 'EN30511'，疑为笔误，sheet 现行为 EN301511"
+    method: [ITU-R SM329, CISPR 16-2-3]
   CCC:
     limit:
       - standard: GB/T 22450.1
@@ -66,7 +67,7 @@ RSE:
         note: "sheet 标'废止'但 docx 仍在用，待核实"
       - standard: YD/T 2583.18
         applies_to: [NR]
-    method: [YD/T 1483, ITU-R SM.329]
+    method: [YD/T 1483, ITU-R SM329]
 
 # ────────────── CE (Conducted Emission) ──────────────
 CE:

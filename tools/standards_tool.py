@@ -249,7 +249,19 @@ def cmd_audit(args: argparse.Namespace) -> int:
     mat = _load("matrix")
     missing = []
 
+    # 加载 extras.yaml 的非标准别名清单
+    extras_path = STD_DIR / "extras.yaml"
+    non_standard_refs = set()
+    if extras_path.exists():
+        extras = yaml.safe_load(extras_path.read_text()) or {}
+        non_standard_refs = set(extras.get("aliases", {}).get("non_standard_refs") or [])
+
+    # 忽略的 matrix 路径前缀（分类伪名而非标准号）
+    SKIP_PATHS = ("mandatory_matrix", "product_classes")
+
     def _collect(node, path=""):
+        if any(path.startswith(p) for p in SKIP_PATHS):
+            return
         if isinstance(node, dict):
             for k, v in node.items():
                 _collect(v, f"{path}.{k}" if path else k)
@@ -259,16 +271,15 @@ def cmd_audit(args: argparse.Namespace) -> int:
                     if item["standard"] not in standards:
                         missing.append((item["standard"], path))
                 elif isinstance(item, str) and re.match(r"[A-Z]", item):
-                    # 可能是标准号
-                    if item in standards or item.startswith("(") or "_class" in item:
+                    if (item in standards or item in non_standard_refs
+                            or item.startswith("(") or "_class" in item):
                         continue
                     missing.append((item, path))
-        # 其他类型不处理
     _collect(mat)
 
     # 只保留看起来像标准号的
     missing = [m for m in missing
-               if re.match(r"(EN\d|GB|YD|IEC|CISPR|FCC|ANSI|ISO)", m[0])
+               if re.match(r"(EN\d|GB|YD|IEC|CISPR|FCC|ANSI|ISO|3GPP|ITU)", m[0])
                and m[0] not in standards]
     if missing:
         print(f"\n⚠️  matrix.yaml 中引用但 index.yaml 缺失 ({len(set(m[0] for m in missing))} 个):")

@@ -27,14 +27,24 @@ except Exception:
 [[ -z "$CHANGED_PATH" ]] && exit 0
 [[ "$CHANGED_PATH" != *"/knowledge/"* ]] && exit 0
 
-# Sprint 0: linter 尚未实现，仅记录
 mkdir -p "$PROJECT_ROOT/logs/runtime"
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] knowledge change: $CHANGED_PATH" \
     >> "$PROJECT_ROOT/logs/runtime/hooks.log"
 
-# Sprint 2 起：调用 tools/linter.py 做 schema 校验 + 引用完整性
-# if [[ -f "$PROJECT_ROOT/tools/linter.py" ]]; then
-#     python3 "$PROJECT_ROOT/tools/linter.py" --path "$CHANGED_PATH" 2>&1 >&2
-# fi
+# Sprint 2: knowledge/cases/ 变更 → 重建向量索引（非阻塞）
+if [[ "$CHANGED_PATH" == *"/knowledge/cases/"*".yaml" ]]; then
+    if command -v python3 >/dev/null 2>&1 && [[ -f "$PROJECT_ROOT/tools/case_vector_index.py" ]]; then
+        python3 "$PROJECT_ROOT/tools/case_vector_index.py" build \
+            >> "$PROJECT_ROOT/logs/runtime/hooks.log" 2>&1 &
+    fi
+fi
+
+# Sprint 2: knowledge/standards/{index,matrix,extras,discrepancies}.yaml 变更 → 重建 + audit
+if [[ "$CHANGED_PATH" == *"/knowledge/standards/"*".yaml" ]]; then
+    if [[ -f "$PROJECT_ROOT/tools/standards_tool.py" ]]; then
+        python3 "$PROJECT_ROOT/tools/standards_tool.py" audit 2>&1 \
+            | tail -5 >&2
+    fi
+fi
 
 exit 0

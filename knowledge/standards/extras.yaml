@@ -1,0 +1,308 @@
+# 标准索引补充条目
+# 目的：sheet 未收录但 docx / matrix 有引用的标准；以及 sheet 旧号（GB xxx）对应的现行号（GB/T xxx）
+# build_standards_index.py 会把这些合并到 index.yaml
+#
+# 数据源标注：
+#   from_docx_only       仅 docx 引用，sheet 未收录
+#   modernized_from      从旧号升级（GB → GB/T）
+#   needs_verification   需要认证工程师核实后再定版本
+
+version: "1.0"
+last_updated: "2026-05-08"
+
+standards:
+
+  # ─── 现行 GB/T 系列（由旧 GB 升级而来） ───
+  # sheet 标记"废止"的旧号均有对应 GB/T 现行版本，docx 在引用现行号
+
+  "GB/T 9254.1":
+    cert: CCC
+    area: [EMC]
+    category: Limit_Performance
+    version: "2021"
+    status: current
+    applies_to: [ITE_CE_RE, Common]
+    replaces: "GB9254.1  (CISPR22)"
+    equivalence: { type: modified_from, reference: "CISPR 32:2015", deviation: 无重大修改 }
+    source: from_docx_and_sheet_aliased
+    needs_verification: true  # 具体版本号待核实
+
+  "GB/T 9254.2":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "TBD"
+    status: current
+    applies_to: [ITE_EMS, RS]
+    replaces: "GB9254.2"
+    equivalence: { type: modified_from, reference: "CISPR 35:2016", deviation: 无重大修改 }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 6113.102":
+    cert: CCC
+    area: [EMC]
+    category: Measuring_Apparatus
+    version: "TBD"
+    status: current
+    applies_to: [AMN_LISN]
+    replaces: "GB 6113.102"
+    equivalence: { type: equivalent_to, reference: "CISPR 16-1-2" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 6113.104":
+    cert: CCC
+    area: [EMC]
+    category: Measuring_Apparatus
+    version: "2019"
+    status: current
+    applies_to: [RE_Site_Validation]
+    replaces: "GB 6113.104"
+    equivalence: { type: equivalent_to, reference: "CISPR 16-1-4:2019" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 6113.201":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2018"
+    status: current
+    applies_to: [CE_Measurement]
+    replaces: "GB 6113.201"
+    equivalence: { type: equivalent_to, reference: "CISPR 16-2-1:2014" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 6113.203":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2020"
+    status: current
+    applies_to: [RE_Measurement]
+    replaces: "GB 6113.203"
+    equivalence: { type: equivalent_to, reference: "CISPR 16-2-3:2016" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 6113.204":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "TBD"
+    status: current
+    applies_to: [EMS_Measurement]
+    replaces: "GB 6113.204"
+    equivalence: { type: equivalent_to, reference: "CISPR 16-2-4:2003" }
+    source: from_docx
+    needs_verification: true
+
+  # ─── 行标通信系列（现行） ───
+  "YD/T 1483":
+    cert: CCC
+    area: [EMC, RSE]
+    category: Method
+    version: "2016"
+    status: current
+    applies_to: [RSE_Measurement]
+    source: from_docx
+    needs_verification: true
+
+  "YD/T 2583.18":
+    cert: CCC
+    area: [EMC, RSE]
+    category: Limit_Performance
+    version: "TBD"
+    status: current
+    applies_to: [NR]
+    replaces: "Y D/T 2583.18"  # sheet 有空格笔误
+    source: from_sheet_with_typo
+    needs_verification: true
+
+  # ─── FCC 子条款（补全 sheet 引用） ───
+  "FCC Part 15.107(15B)":
+    cert: FCC
+    area: [EMC]
+    category: Limit
+    version: 2023
+    status: current
+    applies_to: [CE]
+    source: from_docx
+    url: https://www.ecfr.gov/current/title-47/part-15/subpart-B
+
+  "FCC Part 15.109(15B)/2":
+    cert: FCC
+    area: [EMC]
+    category: Limit
+    version: 2023
+    status: current
+    applies_to: [RE]
+    source: from_docx
+    url: https://www.ecfr.gov/current/title-47/part-15/subpart-B
+
+  # ─── IEC 61000-4 系列（抗扰度族） ───
+  "IEC 61000-4-2":
+    cert: CE
+    area: [EMC]
+    category: Method
+    version: "2008"
+    status: current
+    applies_to: [ESD]
+    source: from_sheet_shared
+    needs_verification: true
+
+  "IEC 61000-4-3":
+    cert: CE
+    area: [EMC]
+    category: Method
+    version: "2020"
+    status: current
+    applies_to: [RS]
+    source: from_docx
+
+  "IEC 61000-4-4":
+    cert: CE
+    area: [EMC]
+    category: Method
+    version: "2012"
+    status: current
+    applies_to: [EFT]
+    source: from_sheet_shared
+    needs_verification: true
+
+  "IEC 61000-4-5":
+    cert: CE
+    area: [EMC]
+    category: Method
+    version: "2014"
+    status: current
+    applies_to: [Surges]
+    source: from_sheet_shared
+    needs_verification: true
+
+  "IEC 61000-4-6":
+    cert: CE
+    area: [EMC]
+    category: Method
+    version: "2013"
+    status: current
+    applies_to: [CS]
+    source: from_docx
+
+  "IEC 61000-4-11":
+    cert: CE
+    area: [EMC]
+    category: Method
+    version: "2020"
+    status: current
+    applies_to: [Dips]
+    source: from_sheet_shared
+    needs_verification: true
+
+  # ─── GB/T 17626 抗扰度系列现行号 ───
+  "GB/T 17626.2":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2018"
+    status: current
+    applies_to: [ESD]
+    replaces: "GB/T 17626.2 (旧版)"
+    equivalence: { type: modified_from, reference: "IEC 61000-4-2" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 17626.3":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2023"
+    status: current
+    applies_to: [RS]
+    replaces: "GB/T 17626.3 (旧版)"
+    equivalence: { type: equivalent_to, reference: "IEC 61000-4-3:2020" }
+    source: from_docx
+
+  "GB/T 17626.4":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2018"
+    status: current
+    applies_to: [EFT]
+    replaces: "GB/T 17626.4 (旧版)"
+    equivalence: { type: modified_from, reference: "IEC 61000-4-4" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 17626.5":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2019"
+    status: current
+    applies_to: [Surges]
+    replaces: "GB/T 17626.5 (旧版)"
+    equivalence: { type: modified_from, reference: "IEC 61000-4-5" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 17626.6":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2017"
+    status: current
+    applies_to: [CS]
+    replaces: "GB/T 17626.6 (旧版)"
+    equivalence: { type: modified_from, reference: "IEC 61000-4-6" }
+    source: from_docx
+    needs_verification: true
+
+  "GB/T 17626.11":
+    cert: CCC
+    area: [EMC]
+    category: Method
+    version: "2008"
+    status: current
+    applies_to: [Dips]
+    replaces: "GB/T 17626.11 (旧版)"
+    equivalence: { type: modified_from, reference: "IEC 61000-4-11" }
+    source: from_docx
+    needs_verification: true
+
+  # ─── 其他 docx 引用但 sheet 未收录的 ───
+  "EN301908-25":
+    cert: CE
+    area: [RSE]
+    category: Limit_Performance
+    version: TBD
+    status: current
+    applies_to: [NR]
+    source: from_docx_only
+    note: "docx §2.2.1 引用（'EN 301908-25 4.1&4.2'），但 sheet 未收录，需核实 ETSI 官网"
+    needs_verification: true
+
+  "EN30511":
+    cert: CE
+    area: [RSE]
+    category: Limit_Performance
+    version: TBD
+    status: current
+    applies_to: [GSM]
+    source: from_docx_only
+    note: "docx §2.2.1 引用，可能是 docx 笔误，实际应为 EN301511（见 RSE sheet 行 4）"
+    needs_verification: true
+
+# ─── 别名 / 非标准编号 ───
+# mandatory_matrix 使用的 FCC_EMC / FCC_RSE 不是真实标准号，audit 应忽略
+aliases:
+  non_standard_refs:
+    - FCC_EMC
+    - FCC_RSE
+    - CE_EMC
+    - CE_RSE
+    - CCC_EMC
+    - CCC_RSE

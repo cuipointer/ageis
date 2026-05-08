@@ -27,11 +27,21 @@
   // 列表缩进宽松（中文排版习惯）
   "MD007": { "indent": 2 },
 
+  // 空行规则：中文工程文档里标题/列表/代码块贴着写很常见，关掉
+  "MD022": false,  // 标题前后空行
+  "MD031": false,  // 代码块前后空行
+  "MD032": false,  // 列表前后空行
+
+  // 保留 MD056（表格列数一致性）——这条能抓真 bug
+
   "ignores": [
     "vendor/**",
     "logs/**",
     "data/**",
     ".claude/**",
-    "node_modules/**"
+    "node_modules/**",
+    ".venv/**",
+    ".venv*/**",
+    "CLAUDE.md"
   ]
 }

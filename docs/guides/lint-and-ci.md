@@ -58,7 +58,7 @@ SKIP=ruff git commit -m "..."
 | `E701` | 单行 if: | `ruff format` 自动拆行 |
 | `F841` | 未用变量 | 删除，或改为 `_` |
 | `UP038` | isinstance tuple | 已在 `pyproject.toml` 忽略 |
-| `yamllint: line too long` | YAML 行超 200 | 拆多行字符串（`|` 或 `>`）|
+| `yamllint: line too long` | YAML 行超 200 | 拆多行字符串（YAML 的 block scalar，`&#124;` 或 `>`）|
 | `knowledge-linter: sop_refs not found` | 案例引用的 SOP 不存在 | 检查 `vendor/echo/knowledge/sops/` 或本项目 `knowledge/sops/` |
 
 ## 三、阶段 B — 远端 + CI（预置未激活）

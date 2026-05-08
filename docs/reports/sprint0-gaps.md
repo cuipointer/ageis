@@ -6,12 +6,12 @@
 
 ### Agent（按 Sprint 落地进度）
 
-- [x] `issue-tracker`：问题单 CRUD（Sprint 1 完成，基础版）
-- [ ] `test-planner`：方案 + 报告，Sprint 3
-- [ ] `emission-analyzer`：频谱 + 基线，Sprint 2（依赖设备 API）
-- [x] `diagnose-desense`：委派 Echo（Sprint 1 完成，已指向 vendor/echo）
-- [ ] `rectify-advisor`：整改 + 验证，Sprint 3
-- [x] `case-keeper`：入库 + 检索（Sprint 1 完成，粗筛可用）/ Sprint 2（向量）
+- [x] `issue-tracker`：问题单 CRUD（Sprint 1 完成）
+- [x] `test-planner`：方案 + 报告（Sprint 3 完成）
+- [ ] `emission-analyzer`：频谱 + 基线，外部依赖设备 API
+- [x] `diagnose-desense`：委派 Echo（Sprint 1 完成）
+- [x] `rectify-advisor`：整改 + 验证（Sprint 3 完成）
+- [x] `case-keeper`：入库 + 粗筛（Sprint 1）+ 向量检索（Sprint 2）
 
 ### Skill
 
@@ -32,12 +32,12 @@
 
 ### Command
 
-- [x] `/diagnose`：Sprint 1 完成（委派 Echo + 问题单关联）
-- [x] `/track`：Sprint 1 完成（底层是 `tools/issue_tracker.py`）
-- [ ] `/report`：Sprint 3
-- [ ] `/schedule-today`：Sprint 2
-- [x] `/issue-followup`：Sprint 1 完成（`tools/issue_tracker.py overdue-check`）
-- [x] `/ingest-today`：Sprint 1 完成（`tools/case_keeper.py ingest`）
+- [x] `/diagnose`：Sprint 1 完成
+- [x] `/track`：Sprint 1 完成
+- [x] `/report`：Sprint 3 完成（底层 `tools/test_planner.py`）
+- [ ] `/schedule-today`：Sprint 4（依赖 L1 数据孪生）
+- [x] `/issue-followup`：Sprint 1 完成
+- [x] `/ingest-today`：Sprint 1 完成
 
 ### 数据底座
 
@@ -51,13 +51,17 @@
 
 ### 工具脚本
 
-- [x] `tools/harmonic_calc.py`：Sprint 0 适配壳就绪（委派 Echo）
-- [x] `tools/issue_tracker.py`：Sprint 1 完成（CRUD + 超期检查）
-- [x] `tools/case_keeper.py`：Sprint 1 完成（validate / ingest / search / list）
-- [ ] `tools/linter.py`：Sprint 2 独立实现或委派 Echo
+- [x] `tools/harmonic_calc.py`：Sprint 0（委派 Echo）
+- [x] `tools/issue_tracker.py`：Sprint 1
+- [x] `tools/case_keeper.py`：Sprint 1
+- [x] `tools/case_vector_index.py`：Sprint 2（向量检索）
+- [x] `tools/build_standards_index.py`：Sprint 2
+- [x] `tools/standards_tool.py`：Sprint 2
+- [x] `tools/rectify_advisor.py`：Sprint 3 ✅
+- [x] `tools/test_planner.py`：Sprint 3 ✅ （替代原计划的 report_generator.py）
+- [ ] `tools/linter.py`：Sprint 4 或委派 Echo
 - [ ] `tools/monte_carlo_engine.py`：Sprint 4
-- [ ] `tools/device_adapter/spectrum_analyzer.py`：Sprint 2（外部依赖）
-- [ ] `tools/report_generator.py`：Sprint 3
+- [ ] `tools/device_adapter/spectrum_analyzer.py`：外部依赖设备 API
 
 ### Loop 注册（需审核通过后执行）
 

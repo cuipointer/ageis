@@ -43,8 +43,27 @@ model: sonnet
 - 工具：`tools/standards_tool.py`（Sprint 2 已就绪）
 - Agent：`standards-advisor`（联动）
 
+## 核心命令
+
+```bash
+# 测试方案（product × cert × test）
+python3 tools/test_planner.py plan --product 手机 --cert CE --test RE
+python3 tools/test_planner.py plan --product 平板 --cert CCC --test RSE -o docs/plans/demo.md
+
+# 报告（项目 + 周期）
+python3 tools/test_planner.py report --project AS2 --period 2026-W19
+python3 tools/test_planner.py report --project AS2 --period 2026-05-01,2026-05-08
+
+# 周报（本周自动）
+python3 tools/test_planner.py weekly --project AS2
+```
+
 ## 当前状态
 
 - Sprint 0：stub
-- **Sprint 2（预连接）**：工作流已定义，标准库 / 标准工具就绪，只差主体实现
-- Sprint 3：实际生成功能落地 + 报告模板
+- **Sprint 2**：工作流已定义，标准库 / 标准工具就绪
+- **Sprint 3（当前）**：✅ plan + report + weekly 全部可用；报告含问题单汇总、关单列表、新入库案例
+- Sprint 4：
+  - 报告模板化（CE/FCC/CCC 各独立模板）
+  - Word/PDF 导出（需 docx 模板引擎，外部依赖）
+  - 标准引用命中率自动计算

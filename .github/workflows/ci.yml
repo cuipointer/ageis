@@ -1,0 +1,86 @@
+# EMC-Agent CI（阶段 B 预置骨架）
+#
+# 当前触发：仅 workflow_dispatch（手动），避免远端仓建好前自动跑失败
+# 升级步骤：见 docs/guides/lint-and-ci.md §B 阶段升级
+#   1. 把 on: 的注释切换为 [pull_request, push]
+#   2. 配置 Actions secrets（FEISHU_APP_ID / FEISHU_APP_SECRET 等）
+#   3. 必要时在 branch protection 里把以下 job 设为必过
+
+name: CI
+
+on:
+  workflow_dispatch:
+  # 激活 B 阶段时改为：
+  # push:
+  #   branches: [main]
+  # pull_request:
+  #   branches: [main]
+
+jobs:
+  text-lint:
+    name: 文本层 Lint（YAML / Markdown）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false  # vendor/echo 不参与 lint
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装开发依赖
+        run: pip install -r requirements-dev.txt
+      - name: yamllint
+        run: yamllint -c .yamllint .
+      - name: markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
+            !vendor/**
+            !logs/**
+            !data/**
+
+  schema-check:
+    name: 知识库 schema 校验
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: pip install pyyaml check-jsonschema
+      - name: tools/linter.py
+        run: python3 tools/linter.py --strict
+
+  standards-idx:
+    name: 标准索引 dry-run 一致性
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: pip install pyyaml
+      - name: 重建索引并比对
+        run: |
+          python3 tools/build_standards_index.py --diff --out knowledge/standards/index.yaml
+          git diff --exit-code knowledge/standards/index.yaml
+
+  python-lint:
+    name: Python 工具层 Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装 ruff
+        run: pip install ruff
+      - name: ruff check
+        run: ruff check .
+      - name: ruff format --check
+        run: ruff format --check .

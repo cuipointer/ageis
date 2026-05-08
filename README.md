@@ -43,6 +43,17 @@ claude
 | `rectify-advisor` | 诊断 | 整改建议 + 效果验证 |
 | `case-keeper` | 知识 | 案例入库 + 检索 |
 
+## 开发环境
+
+本项目启用 pre-commit 做 Lint 与一致性校验（详见 [docs/guides/lint-and-ci.md](docs/guides/lint-and-ci.md)）。
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pre-commit install
+.venv/bin/pre-commit install --hook-type commit-msg
+```
+
 ## 贡献规范
 
 详见 [docs/guides/contributing.md](docs/guides/contributing.md)。

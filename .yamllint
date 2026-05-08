@@ -1,0 +1,34 @@
+# YAML lint 配置
+# 针对本项目（知识库为主）宽松调优：
+# - 允许长行（案例文件里频繁出现说明性长字符串）
+# - 允许花括号/方括号内空格（tags: [W24, rc] 风格）
+# - 放宽缩进（PyYAML dump 默认缩进 2，但手写案例常见 4）
+
+extends: default
+
+ignore: |
+  vendor/
+  data/
+  logs/
+  .claude/
+  knowledge/.index/
+  .venv/
+
+rules:
+  line-length:
+    max: 200
+    level: warning
+  indentation:
+    spaces: 2
+    indent-sequences: consistent
+    check-multi-line-strings: false
+  document-start: disable
+  truthy:
+    check-keys: false  # 允许 on: / off: 作为 key
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: disable
+  braces:
+    max-spaces-inside: 1
+  brackets:
+    max-spaces-inside: 1

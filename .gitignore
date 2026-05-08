@@ -44,3 +44,7 @@ playground/
 # 测试产物
 coverage/
 .pytest_cache/
+
+# Lint 缓存
+.ruff_cache/
+.mypy_cache/

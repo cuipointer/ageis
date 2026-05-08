@@ -1,0 +1,37 @@
+{
+  // Markdown lint 配置（markdownlint-cli2）
+  // 针对中文 + 工程文档场景做豁免
+  "default": true,
+
+  // 行宽：中文文档不强制
+  "MD013": false,
+
+  // 允许 HTML（徽章、table、details）
+  "MD033": false,
+
+  // 允许重复标题（章节内常见 "## 影响" 多次出现）
+  "MD024": { "siblings_only": true },
+
+  // 允许 bare URL（日志里常粘贴链接）
+  "MD034": false,
+
+  // 首行必须 H1 — 对 frontmatter 文件豁免
+  "MD041": false,
+
+  // 允许行内 emphasis 作为伪标题
+  "MD036": false,
+
+  // 围栏代码块语言可选（中文说明块经常不标语言）
+  "MD040": false,
+
+  // 列表缩进宽松（中文排版习惯）
+  "MD007": { "indent": 2 },
+
+  "ignores": [
+    "vendor/**",
+    "logs/**",
+    "data/**",
+    ".claude/**",
+    "node_modules/**"
+  ]
+}

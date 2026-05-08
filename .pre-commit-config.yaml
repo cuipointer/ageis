@@ -1,0 +1,63 @@
+# pre-commit hook 编排
+# 安装：pip install -r requirements-dev.txt && pre-commit install
+# 手动全量跑：pre-commit run --all-files
+# 紧急跳过（不推荐）：SKIP=<hook-id> git commit ...
+#
+# 注：CLAUDE.md §七禁止 --no-verify 整体跳过；如需单条跳过请用 SKIP=<id>
+# 并在下次提交补齐，不得长期保留
+
+exclude: |
+  (?x)^(
+      vendor/.*|
+      data/.*|
+      logs/.*|
+      \.claude/.*|
+      knowledge/\.index/.*
+  )$
+
+repos:
+  # ---- 通用卫生 ----
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$   # Markdown 行尾两空格合法
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=2048"]
+      - id: check-yaml
+        args: ["--unsafe"]  # 允许 !Ref 等自定义 tag
+        exclude: knowledge/schemas/.*  # schema 文件另外校验
+
+  # ---- Python：ruff ----
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # ---- YAML：yamllint ----
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.35.1
+    hooks:
+      - id: yamllint
+        args: ["-c", ".yamllint"]
+
+  # ---- 本地 hook：知识库一致性 ----
+  - repo: local
+    hooks:
+      - id: knowledge-linter
+        name: knowledge 一致性校验 (tools/linter.py)
+        entry: python3 tools/linter.py
+        language: system
+        pass_filenames: false
+        files: ^(knowledge/|data/stats/priors\.yaml)
+        stages: [pre-commit]
+
+      - id: commit-msg-prefix
+        name: commit message 前缀规范（feat|fix|docs|chore|refactor|test(scope):）
+        entry: python3 tools/check_commit_msg.py
+        language: system
+        stages: [commit-msg]

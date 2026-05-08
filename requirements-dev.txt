@@ -1,0 +1,6 @@
+# 开发依赖（非运行时）
+# 安装：pip install -r requirements-dev.txt
+pre-commit>=3.6.0
+ruff>=0.4.0
+yamllint>=1.35.0
+check-jsonschema>=0.28.0

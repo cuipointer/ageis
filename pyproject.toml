@@ -1,0 +1,33 @@
+[project]
+name = "emc-agent"
+version = "0.1.0"
+description = "EMC 测试交付全流程 AI 赋能框架"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [
+    "vendor",
+    "data",
+    "logs",
+    ".claude",
+    "knowledge/.index",
+]
+
+[tool.ruff.lint]
+# 最小集：E=pycodestyle errors, F=pyflakes, I=isort, W=warnings, UP=pyupgrade
+# 工具脚本不追求风格完美，只保证"没语法错、无未用 import、import 有序"
+select = ["E", "F", "I", "W", "UP"]
+ignore = [
+    "E501",   # 行宽，line-length 已设 100，偶尔超宽不拦
+    "E402",   # 允许模块顶部之后 import（脚本里常见 sys.path 插入）
+    "UP038",  # isinstance(x, (A, B)) 是广泛接受写法，不强制 X | Y
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/setup_feishu_tables.py" = ["E402"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

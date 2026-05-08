@@ -35,7 +35,7 @@
 - [x] `/diagnose`：Sprint 1 完成
 - [x] `/track`：Sprint 1 完成
 - [x] `/report`：Sprint 3 完成（底层 `tools/test_planner.py`）
-- [ ] `/schedule-today`：Sprint 4（依赖 L1 数据孪生）
+- [x] `/schedule-today`：Sprint 4 完成（底层 `tools/schedule_planner.py`）
 - [x] `/issue-followup`：Sprint 1 完成
 - [x] `/ingest-today`：Sprint 1 完成
 
@@ -58,9 +58,11 @@
 - [x] `tools/build_standards_index.py`：Sprint 2
 - [x] `tools/standards_tool.py`：Sprint 2
 - [x] `tools/rectify_advisor.py`：Sprint 3 ✅
-- [x] `tools/test_planner.py`：Sprint 3 ✅ （替代原计划的 report_generator.py）
-- [ ] `tools/linter.py`：Sprint 4 或委派 Echo
-- [ ] `tools/monte_carlo_engine.py`：Sprint 4
+- [x] `tools/test_planner.py`：Sprint 3 ✅
+- [x] `tools/schedule_planner.py`：Sprint 4 ✅
+- [x] `tools/twin_l1.py`：Sprint 4 ✅（L1 数据孪生）
+- [x] `tools/linter.py`：Sprint 4 ✅（7 类检查）
+- [ ] `tools/monte_carlo_engine.py`：Sprint 5+（L2 需 ≥200 样本）
 - [ ] `tools/device_adapter/spectrum_analyzer.py`：外部依赖设备 API
 
 ### Loop 注册（需审核通过后执行）

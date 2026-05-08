@@ -73,6 +73,26 @@ def cmd_plan(args: argparse.Namespace) -> int:
     cert = args.cert
     product = args.product
 
+    # 模板驱动模式（Sprint 4+）
+    if args.template:
+        tpl_path = TPL_DIR / f"plan-{cert.lower()}.md"
+        if tpl_path.exists():
+            raw = tpl_path.read_text(encoding="utf-8")
+            text = raw.format(
+                product=product,
+                test=test,
+                date=datetime.now().strftime("%Y-%m-%d"),
+                cert=cert,
+            )
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(text, encoding="utf-8")
+                print(f"✅ 方案（{cert} 模板）写入 {args.output}")
+            else:
+                print(text)
+            return 0
+        print(f"⚠️  模板 {tpl_path} 不存在，回落到自动生成", file=sys.stderr)
+
     test_node = matrix.get(test, {})
     if not test_node:
         print(f"未知测试项: {test}", file=sys.stderr)
@@ -238,21 +258,38 @@ def cmd_report(args: argparse.Namespace) -> int:
     r = _feishu_run(cmd)
 
     records = []
-    start_dt = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_dt = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=timezone.utc) + timedelta(days=1)
+    # 用东八区做日期比较（国内业务通常按北京时间分周）
+    tz_cn = timezone(timedelta(hours=8))
+    start_dt = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=tz_cn)
+    end_dt = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=tz_cn) + timedelta(days=1)
+
+    def _parse_ts(v):
+        if v is None or v == "":
+            return None
+        if isinstance(v, (int, float)):
+            # 飞书返回毫秒时间戳
+            return datetime.fromtimestamp(v / 1000, tz=timezone.utc)
+        if isinstance(v, str):
+            try:
+                return datetime.fromisoformat(v.replace("Z", "+00:00"))
+            except ValueError:
+                return None
+        return None
+
     for rec in r.get("records", []):
         f = rec.get("fields", {})
         iid = _field_text(f.get("问题单号"))
         if not iid:
             continue
-        # 检查 last_modified_time 或 发现时间 在区间内
-        try:
-            lmt = rec.get("last_modified_time")
-            if lmt:
-                dt = datetime.fromisoformat(lmt.replace("Z", "+00:00"))
-                if start_dt <= dt < end_dt:
-                    records.append((iid, f, rec))
-        except Exception:
+        # 候选时间：last_modified_time（顶层）优先，发现时间字段次之
+        candidates = [rec.get("last_modified_time"), f.get("发现时间")]
+        hit = False
+        for raw in candidates:
+            dt = _parse_ts(raw)
+            if dt and start_dt <= dt < end_dt:
+                hit = True
+                break
+        if hit:
             records.append((iid, f, rec))
 
     # 汇总
@@ -390,6 +427,8 @@ def main() -> int:
     p_plan.add_argument("--test", required=True,
                         choices=["RE", "RSE", "CE", "RS", "CS", "ESD", "EFT", "Dips", "Surges"])
     p_plan.add_argument("-o", "--output", type=Path)
+    p_plan.add_argument("--template", action="store_true",
+                        help="用模板 knowledge/standards/templates/plan-<cert>.md")
     p_plan.set_defaults(func=cmd_plan)
 
     p_rep = sub.add_parser("report", help="生成测试报告初稿")

@@ -1,0 +1,27 @@
+meta:
+  generated_at: '2026-05-08T10:48:20.501931+08:00'
+  source: observed
+  issue_total: 2
+  anomaly_total: 0
+by_certification:
+  CE: 1
+  CCC: 1
+by_test_item:
+  RE: 2
+by_priority:
+  P1: 1
+  P0: 1
+by_platform:
+  AS2 平台 EVT 阶段 后摄 wide 预览: 1
+  O11U 平台 P0.1 阶段 DDR 负载: 1
+close_cycle_days: {}
+retest_rate: {}
+status_distribution:
+  已关单: 2
+anomaly_by_type: {}
+anomaly_by_band: {}
+confidence:
+  issue_sample_size: 2
+  anomaly_sample_size: 0
+  close_cycle_sample_size: 0
+  recommendation: 不足，建议回落到专家先验 priors.yaml

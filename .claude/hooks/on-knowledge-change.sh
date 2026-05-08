@@ -39,11 +39,17 @@ if [[ "$CHANGED_PATH" == *"/knowledge/cases/"*".yaml" ]]; then
     fi
 fi
 
-# Sprint 2: knowledge/standards/{index,matrix,extras,discrepancies}.yaml 变更 → 重建 + audit
+# Sprint 4: knowledge/ 任意变更 → 跑 linter（全库校验）
+if [[ -f "$PROJECT_ROOT/tools/linter.py" ]]; then
+    python3 "$PROJECT_ROOT/tools/linter.py" 2>&1 \
+        | tail -5 >&2
+fi
+
+# Sprint 2: knowledge/standards/*.yaml 变更 → 额外跑 standards audit
 if [[ "$CHANGED_PATH" == *"/knowledge/standards/"*".yaml" ]]; then
     if [[ -f "$PROJECT_ROOT/tools/standards_tool.py" ]]; then
         python3 "$PROJECT_ROOT/tools/standards_tool.py" audit 2>&1 \
-            | tail -5 >&2
+            | tail -3 >&2
     fi
 fi
 

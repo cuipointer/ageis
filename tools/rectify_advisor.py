@@ -223,6 +223,8 @@ def cmd_backfill(args: argparse.Namespace) -> int:
     cmd = ["python3", str(ROOT / "tools/case_keeper.py"), "ingest", args.issue_id]
     if args.case_id:
         cmd.extend(["--case-id", args.case_id])
+    if args.slug:
+        cmd.extend(["--slug", args.slug])
     if args.platform:
         cmd.extend(["--platform", args.platform])
     if args.scenario:
@@ -272,6 +274,7 @@ def main() -> int:
     p_b = sub.add_parser("backfill", help="整改完成 → 入库案例")
     p_b.add_argument("issue_id")
     p_b.add_argument("--case-id")
+    p_b.add_argument("--slug", help="文件名后缀标识（如 'e2e'）")
     p_b.add_argument("--platform")
     p_b.add_argument("--scenario")
     p_b.add_argument("--source")

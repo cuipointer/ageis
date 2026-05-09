@@ -42,6 +42,9 @@ jobs:
             !vendor/**
             !logs/**
             !data/**
+            !.claude/**
+            !node_modules/**
+            !CLAUDE.md
 
   schema-check:
     name: 知识库 schema 校验
